@@ -3,21 +3,65 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --t-bg: #f4f4f4;
+    --t-surface: #ffffff;
+    --t-card: #ffffff;
+    --t-text: #161616;
+    --t-text-secondary: #393939;
+    --t-text-muted: #6f6f6f;
+    --t-accent: #0f62fe;
+    --t-accent-alt: #6f6f6f;
+    --t-accent-hover: #0043ce;
+    --t-border: #e0e0e0;
+    --t-hover: #e0e0e0;
+    --t-grid: #e0e0e0;
+    --t-ring-offset: #f4f4f4;
+  }
+
+  html.dark {
+    --t-bg: #161616;
+    --t-surface: #262626;
+    --t-card: #262626;
+    --t-text: #f4f4f4;
+    --t-text-secondary: #c6c6c6;
+    --t-text-muted: #a8a8a8;
+    --t-accent: #4589ff;
+    --t-accent-alt: #a8a8a8;
+    --t-accent-hover: #78a9ff;
+    --t-border: #393939;
+    --t-hover: #262626;
+    --t-grid: #393939;
+    --t-ring-offset: #161616;
+  }
+
+  html.rose {
+    --t-bg: rgb(48, 57, 82);
+    --t-surface: rgb(29, 31, 44);
+    --t-card: rgb(29, 31, 44);
+    --t-text: rgb(255, 255, 255);
+    --t-text-secondary: rgb(196, 201, 209);
+    --t-text-muted: rgb(149, 157, 177);
+    --t-accent: rgb(233, 32, 99);
+    --t-accent-alt: rgb(236, 202, 47);
+    --t-accent-hover: rgb(255, 64, 129);
+    --t-border: rgba(233, 32, 99, 0.3);
+    --t-hover: rgba(233, 32, 99, 0.1);
+    --t-grid: rgba(255, 255, 255, 0.1);
+    --t-ring-offset: rgb(48, 57, 82);
+  }
+
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    @apply font-plex-sans antialiased bg-carbon-gray-10 text-carbon-gray-100 transition-colors duration-200;
-  }
-
-  html.dark body {
-    @apply bg-carbon-gray-100 text-carbon-gray-10;
+    @apply font-plex-sans antialiased bg-t-bg text-t-text transition-colors duration-200;
   }
 }
 
 @layer utilities {
   .focus-ring {
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-carbon-blue-60 focus-visible:ring-offset-2 focus-visible:ring-offset-carbon-gray-10 dark:focus-visible:ring-offset-carbon-gray-100;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-t-accent focus-visible:ring-offset-2 focus-visible:ring-offset-t-ring-offset;
   }
 }

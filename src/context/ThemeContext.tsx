@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 
-type Theme = 'light' | 'dark'
+export type Theme = 'light' | 'dark' | 'rose'
 
 interface ThemeContextValue {
   theme: Theme
@@ -18,16 +18,20 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
 
 const STORAGE_KEY = 'sinemarka-theme'
+const THEMES: Theme[] = ['light', 'dark', 'rose']
 
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'light'
   const stored = localStorage.getItem(STORAGE_KEY) as Theme | null
-  if (stored === 'light' || stored === 'dark') return stored
+  if (stored && THEMES.includes(stored)) return stored
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
 function applyTheme(theme: Theme) {
-  document.documentElement.classList.toggle('dark', theme === 'dark')
+  const root = document.documentElement
+  root.classList.remove('dark', 'rose')
+  if (theme === 'dark') root.classList.add('dark')
+  if (theme === 'rose') root.classList.add('rose')
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -39,7 +43,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme])
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+    setTheme((prev) => {
+      const index = THEMES.indexOf(prev)
+      return THEMES[(index + 1) % THEMES.length]
+    })
   }, [])
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme])

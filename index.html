@@ -31,6 +31,7 @@
           window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
         var theme = stored || (prefersDark ? 'dark' : 'light')
         if (theme === 'dark') document.documentElement.classList.add('dark')
+        if (theme === 'rose') document.documentElement.classList.add('rose')
       })()
     </script>
   </head>

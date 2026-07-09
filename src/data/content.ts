@@ -1,7 +1,7 @@
 export const NAV_LINKS = [
   { href: '#home', label: 'Home' },
-  { href: '#projects', label: 'Projects' },
   { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
 ] as const
 
@@ -11,6 +11,7 @@ export interface Project {
   tag: string
   description: string
   href: string
+  favicon: string
 }
 
 export const PROJECTS: Project[] = [
@@ -21,6 +22,7 @@ export const PROJECTS: Project[] = [
     description:
       'The Sinemarka home on the web — studio identity, services, and the central hub for Bilal Gümüş’s development work.',
     href: 'https://sinemarka.com',
+    favicon: 'https://www.google.com/s2/favicons?sz=64&domain_url=https://sinemarka.com',
   },
   {
     id: '02',
@@ -29,6 +31,7 @@ export const PROJECTS: Project[] = [
     description:
       'A professional web presence platform helping businesses launch fast, polished sites with modern tooling.',
     href: 'https://websitesi.pro',
+    favicon: 'https://www.google.com/s2/favicons?sz=64&domain_url=https://websitesi.pro',
   },
   {
     id: '03',
@@ -37,6 +40,7 @@ export const PROJECTS: Project[] = [
     description:
       'A daily art and culture publication surfacing curated stories, visuals, and creative work from around the world.',
     href: 'https://dailyart.news',
+    favicon: 'https://www.google.com/s2/favicons?sz=64&domain_url=https://dailyart.news',
   },
   {
     id: '04',
@@ -45,6 +49,7 @@ export const PROJECTS: Project[] = [
     description:
       'A cinema-focused application for discovering films, showtimes, and curated movie experiences.',
     href: 'https://sinema.app',
+    favicon: 'https://www.google.com/s2/favicons?sz=64&domain_url=https://sinema.app',
   },
   {
     id: '05',
@@ -53,6 +58,7 @@ export const PROJECTS: Project[] = [
     description:
       'An interactive gaming platform built for discovery, play, and community around digital games.',
     href: 'https://oyyn.app',
+    favicon: 'https://www.google.com/s2/favicons?sz=64&domain_url=https://oyyn.app',
   },
   {
     id: '06',
@@ -61,6 +67,7 @@ export const PROJECTS: Project[] = [
     description:
       'A thoughtful Islamic knowledge app offering structured content, resources, and daily learning paths.',
     href: 'https://islamiyet.app',
+    favicon: 'https://www.google.com/s2/favicons?sz=64&domain_url=https://islamiyet.app',
   },
 ]
 
@@ -68,6 +75,9 @@ export const SKILLS = [
   'React',
   'TypeScript',
   'Node.js',
+  'WordPress',
+  'Hosting / Server Management',
+  'Self Hosting',
   'Design Systems',
   'Accessibility',
   'Performance',
@@ -77,5 +87,5 @@ export const CONTACT = {
   email: 'dev@sinemarka.com',
   location: 'Istanbul, Turkey',
   github: 'https://github.com/tolztekh/',
-  linkedin: '#',
+  twitter: 'https://x.com/noctiluca',
 } as const

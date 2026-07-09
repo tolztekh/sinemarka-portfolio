@@ -21,12 +21,12 @@ export default function Header() {
   return (
     <header
       role="banner"
-      className="sticky top-0 z-50 h-16 border-b border-carbon-gray-20 bg-carbon-gray-10/90 backdrop-blur-sm dark:border-carbon-gray-100-2 dark:bg-carbon-gray-100/90"
+      className="sticky top-0 z-50 h-16 border-b border-t-border bg-t-bg/90 backdrop-blur-sm"
     >
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 md:px-8">
         <a
           href="#home"
-          className="focus-ring flex items-center gap-2 text-lg font-bold tracking-tight text-carbon-gray-100 dark:text-carbon-gray-10"
+          className="focus-ring flex items-center gap-2 text-lg font-bold tracking-tight text-t-text"
         >
           <img
             src="/logo.png"
@@ -44,14 +44,14 @@ export default function Header() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="focus-ring inline-flex h-16 items-center px-4 text-sm font-medium text-carbon-gray-90 transition-colors duration-200 hover:bg-carbon-gray-20 hover:text-carbon-gray-100 dark:text-carbon-gray-30 dark:hover:bg-carbon-gray-100-2 dark:hover:text-carbon-gray-10"
+                  className="focus-ring inline-flex h-16 items-center px-4 text-sm font-medium text-t-text-secondary transition-colors duration-200 hover:bg-t-hover hover:text-t-text"
                 >
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
-          <div className="ml-2 border-l border-carbon-gray-20 pl-2 dark:border-carbon-gray-100-2">
+          <div className="ml-2 border-l border-t-border pl-2">
             <ThemeToggle />
           </div>
         </nav>
@@ -60,7 +60,7 @@ export default function Header() {
           <ThemeToggle />
           <button
             type="button"
-            className="focus-ring inline-flex h-10 w-10 items-center justify-center transition-colors duration-200 hover:bg-carbon-gray-20 dark:hover:bg-carbon-gray-100-2"
+            className="focus-ring inline-flex h-10 w-10 items-center justify-center text-t-text transition-colors duration-200 hover:bg-t-hover"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
@@ -97,7 +97,7 @@ export default function Header() {
       {menuOpen && (
         <nav
           id="mobile-nav"
-          className="border-t border-carbon-gray-20 bg-white dark:border-carbon-gray-100-2 dark:bg-carbon-gray-100-2 md:hidden"
+          className="border-t border-t-border bg-t-surface md:hidden"
           aria-label="Mobile navigation"
         >
           <ul>
@@ -106,7 +106,7 @@ export default function Header() {
                 <a
                   href={link.href}
                   onClick={closeMenu}
-                  className="focus-ring block border-b border-carbon-gray-20 px-4 py-4 text-sm font-medium text-carbon-gray-90 transition-colors duration-200 hover:bg-carbon-gray-20 dark:border-carbon-gray-90 dark:text-carbon-gray-30 dark:hover:bg-carbon-gray-100 last:border-b-0"
+                  className="focus-ring block border-b border-t-border px-4 py-4 text-sm font-medium text-t-text-secondary transition-colors duration-200 hover:bg-t-hover hover:text-t-text last:border-b-0"
                 >
                   {link.label}
                 </a>

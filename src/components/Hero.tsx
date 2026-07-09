@@ -10,30 +10,30 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden border-b border-carbon-gray-20 dark:border-carbon-gray-100-2"
+      className="relative overflow-hidden border-b border-t-border"
     >
       <div
-        className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(to_right,var(--tw-gradient-from)_1px,transparent_1px),linear-gradient(to_bottom,var(--tw-gradient-from)_1px,transparent_1px)] [background-size:64px_64px] [--tw-gradient-from:#e0e0e0] [mask-image:radial-gradient(ellipse_at_30%_40%,black_40%,transparent_75%)] dark:opacity-25 dark:[--tw-gradient-from:#393939]"
+        className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(to_right,var(--t-grid)_1px,transparent_1px),linear-gradient(to_bottom,var(--t-grid)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_30%_40%,black_40%,transparent_75%)] dark:opacity-25"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-32">
-        <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-carbon-gray-70 dark:text-carbon-gray-80">
+        <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
           / Portfolio — Sinemarka
         </p>
 
         <h1
           id="hero-heading"
-          className="mt-6 max-w-4xl text-5xl font-semibold leading-none tracking-tight text-carbon-gray-100 dark:text-carbon-gray-10 md:text-6xl lg:text-7xl"
+          className="mt-6 max-w-4xl text-5xl font-semibold leading-none tracking-tight text-t-text md:text-6xl lg:text-7xl"
         >
           Bilal Gümüş
         </h1>
 
-        <p className="mt-6 max-w-xl text-2xl font-light text-carbon-gray-90 dark:text-carbon-gray-30 md:text-3xl">
+        <p className="mt-6 max-w-xl text-2xl font-light text-t-text-secondary md:text-3xl">
           Web Developer · Sinemarka
         </p>
 
-        <p className="mt-6 max-w-xl text-base text-carbon-gray-70 dark:text-carbon-gray-80 md:text-lg">
+        <p className="mt-6 max-w-xl text-base text-t-muted md:text-lg">
           Crafting modern web experiences with precision and passion — structured
           interfaces, accessible defaults, and considered typography.
         </p>
@@ -41,7 +41,7 @@ export default function Hero() {
         <div className="mt-10 flex flex-wrap gap-px">
           <a
             href="#projects"
-            className="focus-ring group inline-flex min-w-48 items-center justify-between gap-8 bg-carbon-blue-60 px-4 py-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-carbon-blue-70 md:min-w-64"
+            className="focus-ring group inline-flex min-w-48 items-center justify-between gap-8 bg-t-accent px-4 py-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-t-accent-hover md:min-w-64"
           >
             View Projects
             <svg
@@ -63,7 +63,7 @@ export default function Hero() {
 
           <a
             href="#contact"
-            className="focus-ring group inline-flex min-w-48 items-center justify-between gap-8 border border-carbon-gray-100 px-4 py-4 text-sm font-medium text-carbon-gray-100 transition-colors duration-200 hover:bg-carbon-gray-100 hover:text-carbon-gray-10 dark:border-carbon-gray-10 dark:text-carbon-gray-10 dark:hover:bg-carbon-gray-10 dark:hover:text-carbon-gray-100"
+            className="focus-ring group inline-flex min-w-48 items-center justify-between gap-8 border border-t-text px-4 py-4 text-sm font-medium text-t-text transition-colors duration-200 hover:bg-t-text hover:text-t-bg md:min-w-64"
           >
             Get in touch
             <svg
@@ -84,13 +84,10 @@ export default function Hero() {
           </a>
         </div>
 
-        <dl className="mt-16 grid max-w-3xl grid-cols-2 gap-px border border-carbon-gray-20 bg-carbon-gray-20 dark:border-carbon-gray-100-2 dark:bg-carbon-gray-100-2 md:grid-cols-4">
+        <dl className="mt-16 grid max-w-3xl grid-cols-2 gap-px border border-t-border bg-t-border md:grid-cols-4">
           {STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className="bg-carbon-gray-10 p-4 dark:bg-carbon-gray-100"
-            >
-              <dt className="font-plex-mono text-[11px] uppercase tracking-[0.15em] text-carbon-gray-70 dark:text-carbon-gray-80">
+            <div key={stat.label} className="bg-t-bg p-4">
+              <dt className="font-plex-mono text-[11px] uppercase tracking-[0.15em] text-t-muted">
                 {stat.label}
               </dt>
               <dd className="mt-2 text-sm font-medium">{stat.value}</dd>

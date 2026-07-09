@@ -31,23 +31,31 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         href={project.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="focus-ring group flex h-full flex-col justify-between gap-8 bg-white p-6 transition-colors duration-200 hover:bg-carbon-gray-20 dark:bg-carbon-gray-100-2 dark:hover:bg-carbon-gray-90"
+        className="focus-ring group flex h-full flex-col justify-between gap-8 bg-t-card p-6 transition-colors duration-200 hover:bg-t-hover"
       >
         <div>
           <div className="flex items-center justify-between">
-            <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-carbon-gray-70 dark:text-carbon-gray-80">
+            <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-t-accent-alt">
               {project.id} · {project.tag}
             </span>
-            <ArrowUpRightIcon className="text-carbon-gray-70 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-carbon-blue-60 dark:text-carbon-gray-80" />
+            <ArrowUpRightIcon className="text-t-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-t-accent" />
           </div>
-          <h3 className="mt-6 text-xl font-semibold tracking-tight text-carbon-gray-100 dark:text-carbon-gray-10">
-            {project.title}
+          <h3 className="mt-6 flex items-center gap-3 text-xl font-semibold tracking-tight text-t-text">
+            <img
+              src={project.favicon}
+              alt=""
+              width="20"
+              height="20"
+              className="h-5 w-5 rounded-sm object-contain"
+              loading="lazy"
+            />
+            <span>{project.title}</span>
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-carbon-gray-90 dark:text-carbon-gray-30">
+          <p className="mt-3 text-sm leading-relaxed text-t-text-secondary">
             {project.description}
           </p>
         </div>
-        <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-carbon-blue-60 dark:text-carbon-blue-50">
+        <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-t-accent">
           View project →
         </span>
       </a>
