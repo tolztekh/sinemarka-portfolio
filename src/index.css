@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-plex-sans antialiased bg-carbon-gray-10 text-carbon-gray-100 transition-colors duration-200;
+  }
+
+  html.dark body {
+    @apply bg-carbon-gray-100 text-carbon-gray-10;
+  }
+}
+
+@layer utilities {
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-carbon-blue-60 focus-visible:ring-offset-2 focus-visible:ring-offset-carbon-gray-10 dark:focus-visible:ring-offset-carbon-gray-100;
+  }
+}
