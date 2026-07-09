@@ -5,7 +5,7 @@ export default function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="border-b border-t-border"
+      className="border-b border-t-border bg-t-surface"
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 md:grid-cols-[1fr_2fr] md:gap-16 md:px-8 md:py-24">
         <div>

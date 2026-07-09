@@ -18,13 +18,13 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
 
 const STORAGE_KEY = 'sinemarka-theme'
-const THEMES: Theme[] = ['light', 'dark', 'rose']
+const THEMES: Theme[] = ['rose', 'light', 'dark']
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light'
+  if (typeof window === 'undefined') return 'rose'
   const stored = localStorage.getItem(STORAGE_KEY) as Theme | null
   if (stored && THEMES.includes(stored)) return stored
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return 'rose'
 }
 
 function applyTheme(theme: Theme) {

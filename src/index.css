@@ -30,7 +30,7 @@
     --t-accent-alt: #a8a8a8;
     --t-accent-hover: #78a9ff;
     --t-border: #393939;
-    --t-hover: #262626;
+    --t-hover: #393939;
     --t-grid: #393939;
     --t-ring-offset: #161616;
   }
@@ -56,11 +56,27 @@
   }
 
   body {
-    @apply font-plex-sans antialiased bg-t-bg text-t-text transition-colors duration-200;
+    background-color: var(--t-bg);
+    @apply font-plex-sans antialiased text-t-text transition-colors duration-200;
   }
 }
 
 @layer utilities {
+  .section-texture {
+    background-image:
+      radial-gradient(circle at top left, rgba(236, 202, 47, 0.08), transparent 28%),
+      radial-gradient(circle at bottom right, rgba(233, 32, 99, 0.1), transparent 34%),
+      url('https://www.transparenttextures.com/patterns/cartographer.png');
+    background-blend-mode: normal, normal, soft-light;
+  }
+
+  html.rose .section-texture {
+    background-image:
+      radial-gradient(circle at top left, rgba(236, 202, 47, 0.08), transparent 28%),
+      radial-gradient(circle at bottom right, rgba(233, 32, 99, 0.12), transparent 34%),
+      url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+  }
+
   .focus-ring {
     @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-t-accent focus-visible:ring-offset-2 focus-visible:ring-offset-t-ring-offset;
   }

@@ -2,6 +2,7 @@ export const NAV_LINKS = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
+  { href: '#tools', label: 'Tools' },
   { href: '#contact', label: 'Contact' },
 ] as const
 
@@ -12,6 +13,15 @@ export interface Project {
   description: string
   href: string
   favicon: string
+}
+
+export interface ToolItem {
+  id: string
+  title: string
+  tag: string
+  description: string
+  href: string
+  logo: string
 }
 
 export const PROJECTS: Project[] = [
@@ -69,7 +79,55 @@ export const PROJECTS: Project[] = [
     href: 'https://islamiyet.app',
     favicon: 'https://www.google.com/s2/favicons?sz=64&domain_url=https://islamiyet.app',
   },
+  {
+    id: '07',
+    title: 'gosterimde.com',
+    tag: 'Cinema',
+    description:
+      'A movie-focused web platform built around what is currently showing, helping visitors discover films and screenings quickly.',
+    href: 'https://gosterimde.com',
+    favicon: 'https://www.google.com/s2/favicons?sz=64&domain_url=https://gosterimde.com',
+  },
+  {
+    id: '08',
+    title: 'who-is.pro',
+    tag: 'Utility',
+    description:
+      'A simple web utility for checking domain and identity-related lookup details with a clean, direct interface.',
+    href: 'https://who-is.pro',
+    favicon: 'https://www.google.com/s2/favicons?sz=64&domain_url=https://who-is.pro',
+  },
 ]
+
+export const TOOLS: ToolItem[] = [
+  {
+    id: 'T01',
+    title: 'Google Photos Empty Album Cleaner',
+    tag: 'Chrome / Firefox Extension',
+    description:
+      'Find and bulk-delete empty Google Photos albums — safely, in batches, from your own browser session.',
+    href: 'https://github.com/tolztekh/Google-Photos-Empty-Album-Cleaner',
+    logo: '/google-photos-empty-album-cleaner.png',
+  },
+  {
+    id: 'T02',
+    title: 'Sinemarka Bookmark Toolkit',
+    tag: 'Chrome / Firefox Extension',
+    description:
+      'Cross-browser (Chrome & Firefox) extension to scan, fix, archive, and reorganize your bookmarks and open tabs — local-first, no cloud, no accounts.',
+    href: 'https://github.com/tolztekh/sinemarka-bookmark-toolkit',
+    logo: '/bookmark-cleaner.png',
+  },
+  {
+    id: 'T03',
+    title: 'Simple External Link Favicon',
+    tag: 'WordPress Plugin',
+    description:
+      'Simple External Link Favicon is a lightweight WordPress plugin that prepends favicons to outbound links in post content. It uses a browser-side lazy loader with provider fallbacks, which keeps the plugin simpler, safer, and faster than a server-driven lookup flow.',
+    href: 'https://github.com/tolztekh/Simple-External-Link-Favicon',
+    logo: 'https://s.w.org/favicon.ico',
+  },
+] as const
 
 export const SKILLS = [
   'React',

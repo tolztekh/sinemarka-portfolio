@@ -25,9 +25,17 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-b border-t-border"
+      className="relative overflow-hidden border-b border-t-border"
     >
-      <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(to_right,var(--t-grid)_1px,transparent_1px),linear-gradient(to_bottom,var(--t-grid)_1px,transparent_1px)] [background-size:56px_56px]"
+        aria-hidden="true"
+      />
+      <div
+        className="section-texture pointer-events-none absolute inset-0 opacity-20"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
         <div className="grid gap-12 md:grid-cols-[1fr_2fr] md:gap-16">
           <div>
             <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">

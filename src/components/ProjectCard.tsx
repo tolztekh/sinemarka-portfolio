@@ -55,7 +55,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             {project.description}
           </p>
         </div>
-        <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-t-accent">
+        <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-t-accent transition-colors duration-200 group-hover:text-t-accent-alt">
           View project →
         </span>
       </a>

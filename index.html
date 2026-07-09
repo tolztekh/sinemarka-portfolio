@@ -27,9 +27,7 @@
       ;(function () {
         var key = 'sinemarka-theme'
         var stored = localStorage.getItem(key)
-        var prefersDark =
-          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-        var theme = stored || (prefersDark ? 'dark' : 'light')
+        var theme = stored || 'rose'
         if (theme === 'dark') document.documentElement.classList.add('dark')
         if (theme === 'rose') document.documentElement.classList.add('rose')
       })()

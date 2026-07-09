@@ -13,7 +13,11 @@ export default function Hero() {
       className="relative overflow-hidden border-b border-t-border"
     >
       <div
-        className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(to_right,var(--t-grid)_1px,transparent_1px),linear-gradient(to_bottom,var(--t-grid)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_30%_40%,black_40%,transparent_75%)] dark:opacity-25"
+        className="pointer-events-none absolute inset-0 opacity-45 [background-image:linear-gradient(to_right,var(--t-grid)_1px,transparent_1px),linear-gradient(to_bottom,var(--t-grid)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_30%_40%,black_40%,transparent_75%)] dark:opacity-25 rose:opacity-35"
+        aria-hidden="true"
+      />
+      <div
+        className="section-texture pointer-events-none absolute inset-0 opacity-20"
         aria-hidden="true"
       />
 
@@ -38,10 +42,10 @@ export default function Hero() {
           interfaces, accessible defaults, and considered typography.
         </p>
 
-        <div className="mt-10 flex flex-wrap gap-px">
+        <div className="mt-10 flex max-w-3xl flex-nowrap gap-px sm:flex-wrap">
           <a
             href="#projects"
-            className="focus-ring group inline-flex min-w-48 items-center justify-between gap-8 bg-t-accent px-4 py-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-t-accent-hover md:min-w-64"
+            className="focus-ring group inline-flex min-w-0 flex-1 items-center justify-between gap-4 bg-t-accent px-4 py-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-t-accent-hover sm:min-w-48 sm:flex-none md:min-w-64"
           >
             View Projects
             <svg
@@ -63,7 +67,7 @@ export default function Hero() {
 
           <a
             href="#contact"
-            className="focus-ring group inline-flex min-w-48 items-center justify-between gap-8 border border-t-text px-4 py-4 text-sm font-medium text-t-text transition-colors duration-200 hover:bg-t-text hover:text-t-bg md:min-w-64"
+            className="focus-ring group inline-flex min-w-0 flex-1 items-center justify-between gap-4 border border-white bg-white px-4 py-4 text-sm font-medium text-carbon-gray-100 transition-colors duration-200 hover:bg-t-accent-alt hover:text-white sm:min-w-48 sm:flex-none md:min-w-64"
           >
             Get in touch
             <svg
