@@ -8,9 +8,81 @@ function navHref(href: string, pathname: string) {
   return `/${href}`
 }
 
+function useActiveNav(pathname: string, hash: string) {
+  const [active, setActive] = useState('#home')
+
+  useEffect(() => {
+    if (pathname !== '/') {
+      setActive(pathname.startsWith('/tools') ? '#tools' : '')
+      return
+    }
+
+    if (hash) {
+      setActive(hash.startsWith('#') ? hash : `#${hash}`)
+    }
+
+    const sectionIds = NAV_LINKS.map((link) => link.href.slice(1))
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el))
+
+    if (elements.length === 0) return
+
+    const visibility = new Map<string, number>()
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibility.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0)
+        }
+
+        let bestId = ''
+        let bestRatio = 0
+        for (const id of sectionIds) {
+          const ratio = visibility.get(id) ?? 0
+          if (ratio > bestRatio) {
+            bestRatio = ratio
+            bestId = id
+          }
+        }
+
+        if (bestId) setActive(`#${bestId}`)
+      },
+      {
+        rootMargin: '-25% 0px -55% 0px',
+        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+      },
+    )
+
+    for (const el of elements) observer.observe(el)
+    return () => observer.disconnect()
+  }, [pathname, hash])
+
+  return active
+}
+
+function navItemClass(isActive: boolean, mobile = false) {
+  if (mobile) {
+    return [
+      'focus-ring block border-b border-t-border px-4 py-4 text-sm font-medium transition-colors duration-200 last:border-b-0',
+      isActive
+        ? 'border-l-2 border-l-t-accent bg-t-hover pl-[14px] text-t-accent'
+        : 'border-l-2 border-l-transparent text-t-text-secondary hover:bg-t-hover hover:text-t-accent',
+    ].join(' ')
+  }
+
+  return [
+    'focus-ring relative inline-flex h-16 items-center px-4 text-sm font-medium transition-colors duration-200',
+    isActive
+      ? 'bg-t-hover text-t-accent after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-t-accent'
+      : 'text-t-text-secondary hover:bg-t-hover hover:text-t-accent',
+  ].join(' ')
+}
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
+  const activeHref = useActiveNav(pathname, hash)
 
   useEffect(() => {
     if (!menuOpen) return
@@ -33,7 +105,7 @@ export default function Header() {
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 md:px-8">
         <Link
           to="/"
-          className="focus-ring flex items-center gap-2 text-lg font-bold tracking-tight text-t-text"
+          className="focus-ring flex items-center gap-2 text-lg font-bold tracking-tight text-t-text transition-colors duration-200 hover:text-t-accent"
           onClick={closeMenu}
         >
           <img
@@ -48,16 +120,20 @@ export default function Header() {
 
         <nav className="hidden items-center md:flex" aria-label="Primary navigation">
           <ul className="flex items-center">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={navHref(link.href, pathname)}
-                  className="focus-ring inline-flex h-16 items-center px-4 text-sm font-medium text-t-text-secondary transition-colors duration-200 hover:bg-t-hover hover:text-t-text"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeHref === link.href
+              return (
+                <li key={link.href}>
+                  <a
+                    href={navHref(link.href, pathname)}
+                    className={navItemClass(isActive)}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              )
+            })}
           </ul>
           <div className="ml-2 border-l border-t-border pl-2">
             <ThemeToggle />
@@ -68,7 +144,7 @@ export default function Header() {
           <ThemeToggle />
           <button
             type="button"
-            className="focus-ring inline-flex h-10 w-10 items-center justify-center text-t-text transition-colors duration-200 hover:bg-t-hover"
+            className="focus-ring inline-flex h-10 w-10 items-center justify-center text-t-text transition-colors duration-200 hover:bg-t-hover hover:text-t-accent"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
@@ -109,17 +185,21 @@ export default function Header() {
           aria-label="Mobile navigation"
         >
           <ul>
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={navHref(link.href, pathname)}
-                  onClick={closeMenu}
-                  className="focus-ring block border-b border-t-border px-4 py-4 text-sm font-medium text-t-text-secondary transition-colors duration-200 hover:bg-t-hover hover:text-t-text last:border-b-0"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeHref === link.href
+              return (
+                <li key={link.href}>
+                  <a
+                    href={navHref(link.href, pathname)}
+                    onClick={closeMenu}
+                    className={navItemClass(isActive, true)}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              )
+            })}
           </ul>
         </nav>
       )}
