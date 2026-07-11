@@ -22,6 +22,9 @@ export interface ToolItem {
   description: string
   href: string
   logo: string
+  kind?: 'extension' | 'plugin'
+  firefoxUrl?: string
+  chromeUrl?: string
 }
 
 export const PROJECTS: Project[] = [
@@ -108,6 +111,7 @@ export const TOOLS: ToolItem[] = [
       'Find and bulk-delete empty Google Photos albums — safely, in batches, from your own browser session.',
     href: 'https://github.com/tolztekh/Google-Photos-Empty-Album-Cleaner',
     logo: '/google-photos-empty-album-cleaner.png',
+    kind: 'extension',
   },
   {
     id: 'T02',
@@ -117,6 +121,8 @@ export const TOOLS: ToolItem[] = [
       'Cross-browser (Chrome & Firefox) extension to scan, fix, archive, and reorganize your bookmarks and open tabs — local-first, no cloud, no accounts.',
     href: 'https://github.com/tolztekh/sinemarka-bookmark-toolkit',
     logo: '/bookmark-cleaner.png',
+    kind: 'extension',
+    firefoxUrl: 'https://addons.mozilla.org/en-US/firefox/addon/sinemarka-bookmark-toolkit/',
   },
   {
     id: 'T03',
@@ -126,8 +132,9 @@ export const TOOLS: ToolItem[] = [
       'Simple External Link Favicon is a lightweight WordPress plugin that prepends favicons to outbound links in post content. It uses a browser-side lazy loader with provider fallbacks, which keeps the plugin simpler, safer, and faster than a server-driven lookup flow.',
     href: 'https://github.com/tolztekh/Simple-External-Link-Favicon',
     logo: 'https://s.w.org/favicon.ico',
+    kind: 'plugin',
   },
-] as const
+]
 
 export const SKILLS = [
   'React',

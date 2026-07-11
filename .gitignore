@@ -25,3 +25,10 @@ dist-ssr
 
 # Netlify
 .netlify
+
+# Root image copies (served from /public)
+/bookmark-cleaner.png
+/chrome-webstore.png
+/firefox-add-ons.png
+/google-photos-empty-album-cleaner.png
+/logo.png

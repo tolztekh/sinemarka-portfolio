@@ -55,7 +55,7 @@ export default function Contact() {
             <div className="mt-8 grid gap-px border border-t-border bg-t-border">
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="focus-ring group flex items-center gap-4 bg-t-surface p-4 transition-colors duration-200 hover:bg-t-hover"
+                className="focus-ring group flex items-center gap-4 bg-t-surface p-4 text-t-accent transition-colors duration-200 hover:bg-t-hover hover:text-white"
               >
                 <svg
                   width="20"
@@ -66,13 +66,13 @@ export default function Contact() {
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="shrink-0 text-t-accent"
+                  className="shrink-0"
                   aria-hidden="true"
                 >
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
-                <span className="text-sm font-medium text-t-accent">{CONTACT.email}</span>
+                <span className="text-sm font-medium">{CONTACT.email}</span>
                 <ArrowUpRightIcon />
               </a>
 

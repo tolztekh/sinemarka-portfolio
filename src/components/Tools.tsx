@@ -20,14 +20,81 @@ function ArrowUpRightIcon({ className = '' }: { className?: string }) {
   )
 }
 
-function ToolCard({ tool }: { tool: ToolItem }) {
+function FirefoxBadge({ href }: { href?: string }) {
+  const badge = (
+    <span
+      className="firefox-store-badge"
+      role="img"
+      aria-label="Get the Add-on on Firefox"
+    />
+  )
+
+  if (!href) {
+    return (
+      <span className="inline-flex opacity-55" title="Firefox listing coming soon">
+        {badge}
+      </span>
+    )
+  }
+
   return (
-    <li>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="focus-ring inline-flex transition-opacity duration-200 hover:opacity-90"
+      aria-label="Get the Add-on on Firefox"
+      onClick={(event) => event.stopPropagation()}
+    >
+      {badge}
+    </a>
+  )
+}
+
+function ChromeBadge({ href }: { href?: string }) {
+  const badge = (
+    <img
+      src="/chrome-webstore.png"
+      alt="Available in the Chrome Web Store"
+      width="172"
+      height="38"
+      className="h-[38px] w-auto object-contain"
+      loading="lazy"
+    />
+  )
+
+  if (!href) {
+    return (
+      <span className="inline-flex opacity-55" title="Chrome Web Store listing coming soon">
+        {badge}
+      </span>
+    )
+  }
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="focus-ring inline-flex transition-opacity duration-200 hover:opacity-90"
+      aria-label="Available in the Chrome Web Store"
+      onClick={(event) => event.stopPropagation()}
+    >
+      {badge}
+    </a>
+  )
+}
+
+function ToolCard({ tool }: { tool: ToolItem }) {
+  const isExtension = tool.kind === 'extension'
+
+  return (
+    <li className="flex h-full flex-col bg-t-card transition-colors duration-200 hover:bg-t-hover">
       <a
         href={tool.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="focus-ring group flex h-full flex-col justify-between gap-8 bg-t-card p-6 transition-colors duration-200 hover:bg-t-hover"
+        className="focus-ring group flex flex-1 flex-col justify-between gap-8 p-6"
       >
         <div>
           <div className="flex items-center justify-between">
@@ -57,6 +124,13 @@ function ToolCard({ tool }: { tool: ToolItem }) {
           View repository →
         </span>
       </a>
+
+      {isExtension && (
+        <div className="flex flex-wrap items-center gap-3 border-t border-t-border px-6 py-4">
+          <FirefoxBadge href={tool.firefoxUrl} />
+          <ChromeBadge href={tool.chromeUrl} />
+        </div>
+      )}
     </li>
   )
 }

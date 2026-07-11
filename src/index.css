@@ -80,4 +80,27 @@
   .focus-ring {
     @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-t-accent focus-visible:ring-offset-2 focus-visible:ring-offset-t-ring-offset;
   }
+
+  /*
+    Firefox add-ons sprite (960×960):
+    1) transparent logo  y≈17–229
+    2) dark button       y≈289–586
+    3) light button      y≈650–947
+  */
+  .firefox-store-badge {
+    display: inline-block;
+    width: 132px;
+    height: 44px;
+    background-image: url('/firefox-add-ons.png');
+    background-repeat: no-repeat;
+    background-size: 142px 142px;
+    /* light theme → white button */
+    background-position: -6px -96px;
+  }
+
+  html.dark .firefox-store-badge,
+  html.rose .firefox-store-badge {
+    /* dark + rose → dark button with "GET THE ADD-ON" text */
+    background-position: -6px -43px;
+  }
 }
