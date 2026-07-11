@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { TOOLS, type ToolItem } from '../data/content'
 
 function ArrowUpRightIcon({ className = '' }: { className?: string }) {
@@ -87,43 +88,56 @@ function ChromeBadge({ href }: { href?: string }) {
 
 function ToolCard({ tool }: { tool: ToolItem }) {
   const isExtension = tool.kind === 'extension'
+  const cardClassName =
+    'focus-ring group flex flex-1 flex-col justify-between gap-8 p-6'
+  const cardBody = (
+    <>
+      <div>
+        <div className="flex items-center justify-between">
+          <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-t-accent-alt">
+            {tool.id} · {tool.tag}
+          </span>
+          <ArrowUpRightIcon className="text-t-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-t-accent" />
+        </div>
+        <div className="mt-6 flex items-center gap-4">
+          <img
+            src={tool.logo}
+            alt=""
+            width="48"
+            height="48"
+            className="h-12 w-12 rounded-lg border border-t-border bg-white/10 object-contain p-1"
+            loading="lazy"
+          />
+          <h3 className="text-xl font-semibold tracking-tight text-t-text">
+            {tool.title}
+          </h3>
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-t-text-secondary">
+          {tool.description}
+        </p>
+      </div>
+      <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-t-accent transition-colors duration-200 group-hover:text-t-accent-alt">
+        {tool.productUrl ? 'View product page →' : 'View repository →'}
+      </span>
+    </>
+  )
 
   return (
     <li className="flex h-full flex-col bg-t-card transition-colors duration-200 hover:bg-t-hover">
-      <a
-        href={tool.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="focus-ring group flex flex-1 flex-col justify-between gap-8 p-6"
-      >
-        <div>
-          <div className="flex items-center justify-between">
-            <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-t-accent-alt">
-              {tool.id} · {tool.tag}
-            </span>
-            <ArrowUpRightIcon className="text-t-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-t-accent" />
-          </div>
-          <div className="mt-6 flex items-center gap-4">
-            <img
-              src={tool.logo}
-              alt=""
-              width="48"
-              height="48"
-              className="h-12 w-12 rounded-lg border border-t-border bg-white/10 object-contain p-1"
-              loading="lazy"
-            />
-            <h3 className="text-xl font-semibold tracking-tight text-t-text">
-              {tool.title}
-            </h3>
-          </div>
-          <p className="mt-4 text-sm leading-relaxed text-t-text-secondary">
-            {tool.description}
-          </p>
-        </div>
-        <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-t-accent transition-colors duration-200 group-hover:text-t-accent-alt">
-          View repository →
-        </span>
-      </a>
+      {tool.productUrl ? (
+        <Link to={tool.productUrl} className={cardClassName}>
+          {cardBody}
+        </Link>
+      ) : (
+        <a
+          href={tool.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cardClassName}
+        >
+          {cardBody}
+        </a>
+      )}
 
       {isExtension && (
         <div className="flex flex-wrap items-center gap-3 border-t border-t-border px-6 py-4">

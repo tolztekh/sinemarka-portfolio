@@ -35,3 +35,9 @@ dist-ssr
 /firefox-add-ons.png
 /google-photos-empty-album-cleaner.png
 /logo.png
+
+# Local reusable design kit (not part of the deployed site)
+/template/
+
+# Draft sample site (content migrated into /tools/sinemarka-bookmark-toolkit)
+/x/

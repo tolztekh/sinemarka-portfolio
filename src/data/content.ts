@@ -23,6 +23,7 @@ export interface ToolItem {
   href: string
   logo: string
   kind?: 'extension' | 'plugin'
+  productUrl?: string
   firefoxUrl?: string
   chromeUrl?: string
 }
@@ -122,6 +123,7 @@ export const TOOLS: ToolItem[] = [
     href: 'https://github.com/tolztekh/sinemarka-bookmark-toolkit',
     logo: '/bookmark-cleaner.png',
     kind: 'extension',
+    productUrl: '/tools/sinemarka-bookmark-toolkit',
     firefoxUrl: 'https://addons.mozilla.org/en-US/firefox/addon/sinemarka-bookmark-toolkit/',
   },
   {
