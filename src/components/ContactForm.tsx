@@ -17,6 +17,13 @@ export default function ContactForm() {
 
     const form = event.currentTarget
     const formData = new FormData(form)
+
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setStatus('error')
+      setErrorMessage('Contact form is not configured. Missing Web3Forms access key.')
+      return
+    }
+
     formData.append('access_key', WEB3FORMS_ACCESS_KEY)
     formData.append('subject', 'New message from Sinemarka portfolio')
 
