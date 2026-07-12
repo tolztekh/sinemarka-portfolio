@@ -89,7 +89,7 @@ function ChromeBadge({ href }: { href?: string }) {
 function ToolCard({ tool }: { tool: ToolItem }) {
   const isExtension = tool.kind === 'extension'
   const cardClassName =
-    'focus-ring group flex flex-1 flex-col justify-between gap-8 p-6'
+    'focus-ring relative z-10 flex flex-1 flex-col justify-between gap-8 p-6'
   const cardBody = (
     <>
       <div>
@@ -123,7 +123,23 @@ function ToolCard({ tool }: { tool: ToolItem }) {
   )
 
   return (
-    <li className="flex h-full flex-col bg-t-card transition-colors duration-200 hover:bg-t-hover">
+    <li className="group relative flex h-full flex-col overflow-hidden bg-t-card transition-colors duration-200 hover:bg-t-hover">
+      {tool.banner ? (
+        <div
+          className="pointer-events-none absolute -bottom-8 left-[30%] w-[110%] origin-center -rotate-12 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-[0.3] motion-reduce:transition-none"
+          aria-hidden="true"
+        >
+          <img
+            src={tool.banner}
+            alt=""
+            width={640}
+            height={320}
+            className="w-full object-cover shadow-[0_20px_48px_rgba(0,0,0,0.35)]"
+            loading="lazy"
+          />
+        </div>
+      ) : null}
+
       {tool.productUrl ? (
         <Link to={tool.productUrl} className={cardClassName}>
           {cardBody}
@@ -140,7 +156,7 @@ function ToolCard({ tool }: { tool: ToolItem }) {
       )}
 
       {isExtension && (
-        <div className="flex flex-wrap items-center gap-3 border-t border-t-border px-6 py-4">
+        <div className="relative z-10 flex flex-wrap items-center gap-3 border-t border-t-border px-6 py-4">
           <FirefoxBadge href={tool.firefoxUrl} />
           <ChromeBadge href={tool.chromeUrl} />
         </div>

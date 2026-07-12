@@ -22,8 +22,10 @@ export interface ToolItem {
   description: string
   href: string
   logo: string
-  kind?: 'extension' | 'plugin'
+  kind?: 'extension' | 'plugin' | 'webapp'
   productUrl?: string
+  /** Optional hover peek image on the tools card */
+  banner?: string
   firefoxUrl?: string
   chromeUrl?: string
 }
@@ -106,6 +108,18 @@ export const PROJECTS: Project[] = [
 export const TOOLS: ToolItem[] = [
   {
     id: 'T01',
+    title: 'Deprem Takibi',
+    tag: 'Web App · PWA',
+    description:
+      'Real-time earthquake monitoring for Turkey — Kandilli, AFAD, and USGS feeds on an interactive map, with filters, safety guide, and SOS dialers.',
+    href: 'https://deprem.sinemarka.com/',
+    logo: '/deprem-takibi.png',
+    kind: 'webapp',
+    productUrl: '/tools/deprem-takibi',
+    banner: '/tools/deprem-takibi/deprem-takibi-banner.webp',
+  },
+  {
+    id: 'T02',
     title: 'Google Photos Empty Album Cleaner',
     tag: 'Chrome / Firefox Extension',
     description:
@@ -115,7 +129,7 @@ export const TOOLS: ToolItem[] = [
     kind: 'extension',
   },
   {
-    id: 'T02',
+    id: 'T03',
     title: 'Sinemarka Bookmark Toolkit',
     tag: 'Chrome / Firefox Extension',
     description:
@@ -124,10 +138,11 @@ export const TOOLS: ToolItem[] = [
     logo: '/bookmark-cleaner.png',
     kind: 'extension',
     productUrl: '/tools/sinemarka-bookmark-toolkit',
+    banner: '/tools/sinemarka-bookmark-toolkit/bookmark-toolkit-banner.webp',
     firefoxUrl: 'https://addons.mozilla.org/en-US/firefox/addon/sinemarka-bookmark-toolkit/',
   },
   {
-    id: 'T03',
+    id: 'T04',
     title: 'Simple External Link Favicon',
     tag: 'WordPress Plugin',
     description:

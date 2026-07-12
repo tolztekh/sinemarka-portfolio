@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import SiteLayout from './components/SiteLayout'
 import BookmarkToolkitPage from './pages/BookmarkToolkitPage'
 import BookmarkToolkitPrivacyPage from './pages/BookmarkToolkitPrivacyPage'
+import DepremTakibiPage from './pages/DepremTakibiPage'
 import HomePage from './pages/HomePage'
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
             path="tools/sinemarka-bookmark-toolkit/privacy"
             element={<BookmarkToolkitPrivacyPage />}
           />
+          <Route path="tools/deprem-takibi" element={<DepremTakibiPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

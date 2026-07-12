@@ -4,6 +4,7 @@ export const BOOKMARK_TOOLKIT = {
   path: '/tools/sinemarka-bookmark-toolkit',
   privacyPath: '/tools/sinemarka-bookmark-toolkit/privacy',
   logo: '/bookmark-toolkit.png',
+  banner: '/tools/sinemarka-bookmark-toolkit/bookmark-toolkit-banner.webp',
   github: 'https://github.com/tolztekh/sinemarka-bookmark-toolkit',
   firefoxUrl: 'https://addons.mozilla.org/en-US/firefox/addon/sinemarka-bookmark-toolkit/',
   chromeUrl: undefined as string | undefined,

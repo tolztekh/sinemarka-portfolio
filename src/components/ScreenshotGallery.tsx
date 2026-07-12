@@ -50,7 +50,13 @@ export default function ScreenshotGallery({
 
   return (
     <>
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul
+        className={
+          items.length === 1
+            ? 'mt-12 max-w-3xl'
+            : 'mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3'
+        }
+      >
         {items.map((item, index) => (
           <li key={item.src} className="border border-t-border">
             <button

@@ -42,7 +42,18 @@ export default function BookmarkToolkitPage() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-20 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-16 md:px-8 md:py-24">
+        <div className="relative mx-auto max-w-7xl px-4 pt-12 md:px-8 md:pt-16">
+          <img
+            src={BOOKMARK_TOOLKIT.banner}
+            alt={`${BOOKMARK_TOOLKIT.name} — clean up bookmarks locally`}
+            className="w-full border border-t-border object-cover"
+            width={1280}
+            height={640}
+            fetchPriority="high"
+          />
+        </div>
+
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-16 md:px-8 md:py-20">
           <div>
             <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
               / Browser extension · Local-first

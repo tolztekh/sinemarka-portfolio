@@ -1,4 +1,5 @@
 import { BOOKMARK_TOOLKIT } from './bookmarkToolkit'
+import { DEPREM_TAKIBI } from './depremTakibi'
 
 export interface BreadcrumbItem {
   label: string
@@ -23,6 +24,14 @@ const TRAILS: { path: string; items: BreadcrumbItem[] }[] = [
       { label: 'Home', to: '/' },
       { label: 'Tools', to: '/#tools' },
       { label: 'Bookmark Toolkit' },
+    ],
+  },
+  {
+    path: DEPREM_TAKIBI.path,
+    items: [
+      { label: 'Home', to: '/' },
+      { label: 'Tools', to: '/#tools' },
+      { label: 'Deprem Takibi' },
     ],
   },
 ]
