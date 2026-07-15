@@ -140,6 +140,8 @@ export const TOOLS: ToolItem[] = [
     productUrl: '/tools/sinemarka-bookmark-toolkit',
     banner: '/tools/sinemarka-bookmark-toolkit/bookmark-toolkit-banner.webp',
     firefoxUrl: 'https://addons.mozilla.org/en-US/firefox/addon/sinemarka-bookmark-toolkit/',
+    chromeUrl:
+      'https://chromewebstore.google.com/detail/sinemarka-bookmark-toolki/aakpojompkkpfgckmaaoaehaghepanck',
   },
   {
     id: 'T04',

@@ -7,7 +7,7 @@ export const BOOKMARK_TOOLKIT = {
   banner: '/tools/sinemarka-bookmark-toolkit/bookmark-toolkit-banner.webp',
   github: 'https://github.com/tolztekh/sinemarka-bookmark-toolkit',
   firefoxUrl: 'https://addons.mozilla.org/en-US/firefox/addon/sinemarka-bookmark-toolkit/',
-  chromeUrl: undefined as string | undefined,
+  chromeUrl: 'https://chromewebstore.google.com/detail/sinemarka-bookmark-toolki/aakpojompkkpfgckmaaoaehaghepanck',
   privacyUpdated: 'July 11, 2026',
 } as const
 

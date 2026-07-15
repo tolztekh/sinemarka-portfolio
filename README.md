@@ -45,7 +45,7 @@ Built for clarity first: strong typography, purposeful motion, and three living 
 | Tool | Kind | Link |
 |------|------|------|
 | **Deprem Takibi** | Web app · PWA | [Product](https://dev.sinemarka.com/tools/deprem-takibi) · [Live](https://deprem.sinemarka.com) |
-| **Sinemarka Bookmark Toolkit** | Chrome / Firefox extension | [Product](https://dev.sinemarka.com/tools/sinemarka-bookmark-toolkit) |
+| **Sinemarka Bookmark Toolkit** | Chrome / Firefox extension | [Product](https://dev.sinemarka.com/tools/sinemarka-bookmark-toolkit) · [Chrome](https://chromewebstore.google.com/detail/sinemarka-bookmark-toolki/aakpojompkkpfgckmaaoaehaghepanck) · [Firefox](https://addons.mozilla.org/en-US/firefox/addon/sinemarka-bookmark-toolkit/) |
 | **Google Photos Empty Album Cleaner** | Browser extension | [Repo](https://github.com/tolztekh/Google-Photos-Empty-Album-Cleaner) |
 | **Simple External Link Favicon** | WordPress plugin | [Repo](https://github.com/tolztekh/Simple-External-Link-Favicon) |
 
