@@ -1,5 +1,6 @@
 import { BOOKMARK_TOOLKIT } from './bookmarkToolkit'
 import { DEPREM_TAKIBI } from './depremTakibi'
+import type { Messages } from '../i18n/types'
 
 export interface BreadcrumbItem {
   label: string
@@ -8,35 +9,38 @@ export interface BreadcrumbItem {
 }
 
 /** Longest path first — first exact match wins. */
-const TRAILS: { path: string; items: BreadcrumbItem[] }[] = [
-  {
-    path: BOOKMARK_TOOLKIT.privacyPath,
-    items: [
-      { label: 'Home', to: '/' },
-      { label: 'Tools', to: '/#tools' },
-      { label: 'Bookmark Toolkit', to: BOOKMARK_TOOLKIT.path },
-      { label: 'Privacy' },
-    ],
-  },
-  {
-    path: BOOKMARK_TOOLKIT.path,
-    items: [
-      { label: 'Home', to: '/' },
-      { label: 'Tools', to: '/#tools' },
-      { label: 'Bookmark Toolkit' },
-    ],
-  },
-  {
-    path: DEPREM_TAKIBI.path,
-    items: [
-      { label: 'Home', to: '/' },
-      { label: 'Tools', to: '/#tools' },
-      { label: 'Deprem Takibi' },
-    ],
-  },
-]
+export function getBreadcrumbs(
+  pathname: string,
+  labels: Messages['breadcrumbs'],
+): BreadcrumbItem[] | null {
+  const trails: { path: string; items: BreadcrumbItem[] }[] = [
+    {
+      path: BOOKMARK_TOOLKIT.privacyPath,
+      items: [
+        { label: labels.home, to: '/' },
+        { label: labels.tools, to: '/#tools' },
+        { label: labels.bookmarkToolkit, to: BOOKMARK_TOOLKIT.path },
+        { label: labels.privacy },
+      ],
+    },
+    {
+      path: BOOKMARK_TOOLKIT.path,
+      items: [
+        { label: labels.home, to: '/' },
+        { label: labels.tools, to: '/#tools' },
+        { label: labels.bookmarkToolkit },
+      ],
+    },
+    {
+      path: DEPREM_TAKIBI.path,
+      items: [
+        { label: labels.home, to: '/' },
+        { label: labels.tools, to: '/#tools' },
+        { label: labels.depremTakibi },
+      ],
+    },
+  ]
 
-export function getBreadcrumbs(pathname: string): BreadcrumbItem[] | null {
-  const trail = TRAILS.find((entry) => entry.path === pathname)
+  const trail = trails.find((entry) => entry.path === pathname)
   return trail?.items ?? null
 }

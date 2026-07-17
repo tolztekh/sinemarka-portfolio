@@ -1,11 +1,7 @@
 import { Link } from 'react-router-dom'
 import ScreenshotGallery from '../components/ScreenshotGallery'
-import {
-  BOOKMARK_FEATURES,
-  BOOKMARK_SCREENSHOTS,
-  BOOKMARK_STEPS,
-  BOOKMARK_TOOLKIT,
-} from '../data/bookmarkToolkit'
+import { useLocale } from '../context/LocaleContext'
+import { BOOKMARK_SCREENSHOTS, BOOKMARK_TOOLKIT } from '../data/bookmarkToolkit'
 
 function ArrowIcon() {
   return (
@@ -27,6 +23,13 @@ function ArrowIcon() {
 }
 
 export default function BookmarkToolkitPage() {
+  const { m } = useLocale()
+  const screenshots = BOOKMARK_SCREENSHOTS.map((shot, i) => ({
+    src: shot.src,
+    alt: m.bookmark.screenshots[i]?.alt ?? shot.alt,
+    caption: m.bookmark.screenshots[i]?.caption ?? shot.caption,
+  }))
+
   return (
     <main id="main">
       <section
@@ -45,7 +48,7 @@ export default function BookmarkToolkitPage() {
         <div className="relative mx-auto max-w-7xl px-4 pt-12 md:px-8 md:pt-16">
           <img
             src={BOOKMARK_TOOLKIT.banner}
-            alt={`${BOOKMARK_TOOLKIT.name} — clean up bookmarks locally`}
+            alt={m.bookmark.bannerAlt}
             className="w-full border border-t-border object-cover"
             width={1280}
             height={640}
@@ -56,7 +59,7 @@ export default function BookmarkToolkitPage() {
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-16 md:px-8 md:py-20">
           <div>
             <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-              / Browser extension · Local-first
+              {m.bookmark.eyebrow}
             </p>
             <div className="mt-6 flex items-center gap-4">
               <img
@@ -68,7 +71,7 @@ export default function BookmarkToolkitPage() {
               />
               <div>
                 <p className="font-plex-mono text-[11px] uppercase tracking-[0.15em] text-t-accent-alt">
-                  Chrome & Firefox
+                  {m.bookmark.browsers}
                 </p>
                 <h1
                   id="toolkit-heading"
@@ -79,13 +82,11 @@ export default function BookmarkToolkitPage() {
               </div>
             </div>
             <p className="mt-6 max-w-xl text-2xl font-light text-t-text-secondary">
-              Clean up years of bookmarks{' '}
-              <span className="text-t-accent">without sending data anywhere</span>
+              {m.bookmark.headline}{' '}
+              <span className="text-t-accent">{m.bookmark.headlineAccent}</span>
             </p>
             <p className="mt-6 max-w-xl text-base text-t-muted md:text-lg">
-              Scan thousands of links for broken URLs, redirects, and bot shields. Archive
-              dead links for Wayback, organize by folder or domain, and export polished
-              reports — all on your device.
+              {m.bookmark.blurb}
             </p>
 
             <div className="mt-10 flex max-w-3xl flex-nowrap gap-px sm:flex-wrap">
@@ -93,7 +94,7 @@ export default function BookmarkToolkitPage() {
                 href="#install"
                 className="focus-ring group inline-flex min-w-0 flex-1 items-center justify-between gap-4 bg-t-accent px-4 py-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-t-accent-hover sm:min-w-48 sm:flex-none md:min-w-64"
               >
-                Get the extension
+                {m.bookmark.ctaInstall}
                 <span className="transition-transform duration-200 group-hover:translate-x-1">
                   <ArrowIcon />
                 </span>
@@ -102,7 +103,7 @@ export default function BookmarkToolkitPage() {
                 href="#features"
                 className="focus-ring group inline-flex min-w-0 flex-1 items-center justify-between gap-4 border border-white bg-white px-4 py-4 text-sm font-medium text-carbon-gray-100 transition-colors duration-200 hover:bg-t-accent-alt hover:text-white sm:min-w-48 sm:flex-none md:min-w-64"
               >
-                See features
+                {m.bookmark.ctaFeatures}
                 <span className="transition-transform duration-200 group-hover:translate-x-1">
                   <ArrowIcon />
                 </span>
@@ -110,10 +111,9 @@ export default function BookmarkToolkitPage() {
             </div>
 
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-plex-mono text-xs uppercase tracking-[0.15em] text-t-muted">
-              <li>Chrome & Firefox</li>
-              <li>No account</li>
-              <li>No cloud sync</li>
-              <li>Open permissions</li>
+              {m.bookmark.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
             </ul>
           </div>
 
@@ -121,14 +121,9 @@ export default function BookmarkToolkitPage() {
             className="border border-t-border bg-t-card p-6"
             aria-hidden="true"
           >
-            <p className="font-semibold tracking-tight">Bookmark health</p>
+            <p className="font-semibold tracking-tight">{m.bookmark.demoTitle}</p>
             <div className="mt-4 grid grid-cols-2 gap-px border border-t-border bg-t-border sm:grid-cols-4">
-              {[
-                { label: 'Total', value: '3,974' },
-                { label: 'Working', value: '3,102' },
-                { label: 'Broken', value: '88' },
-                { label: 'Protected', value: '12' },
-              ].map((stat) => (
+              {m.bookmark.demoStats.map((stat) => (
                 <div key={stat.label} className="bg-t-bg p-3 text-center">
                   <strong className="block text-base text-t-text">{stat.value}</strong>
                   <span className="font-plex-mono text-[10px] uppercase tracking-[0.15em] text-t-muted">
@@ -138,11 +133,7 @@ export default function BookmarkToolkitPage() {
               ))}
             </div>
             <div className="mt-4 space-y-0 border-t border-t-border">
-              {[
-                { status: 'ok', label: 'docs.example.com' },
-                { status: 'bad', label: 'old-blog.example.net' },
-                { status: 'warn', label: 'shop behind Cloudflare' },
-              ].map((row) => (
+              {m.bookmark.demoRows.map((row) => (
                 <div
                   key={row.label}
                   className="flex items-center gap-3 border-b border-t-border py-3 text-sm last:border-b-0"
@@ -161,18 +152,20 @@ export default function BookmarkToolkitPage() {
               ))}
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <span className="bg-t-hover px-3 py-1 font-plex-mono text-[11px] uppercase tracking-[0.15em] text-t-accent">
-                Scan folder
-              </span>
-              <span className="bg-t-hover px-3 py-1 font-plex-mono text-[11px] uppercase tracking-[0.15em] text-t-accent">
-                Export HTML
-              </span>
+              {m.bookmark.demoChips.map((chip) => (
+                <span
+                  key={chip}
+                  className="bg-t-hover px-3 py-1 font-plex-mono text-[11px] uppercase tracking-[0.15em] text-t-accent"
+                >
+                  {chip}
+                </span>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {BOOKMARK_SCREENSHOTS.length > 0 && (
+      {screenshots.length > 0 && (
         <section
           id="screenshots"
           className="border-b border-t-border"
@@ -180,19 +173,18 @@ export default function BookmarkToolkitPage() {
         >
           <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
             <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-              / Screenshots
+              {m.bookmark.screenshotsEyebrow}
             </p>
             <h2
               id="screenshots-heading"
               className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
             >
-              Inside the extension
+              {m.bookmark.screenshotsTitle}
             </h2>
             <p className="mt-4 max-w-xl text-t-text-secondary">
-              Click any image to open a lightbox. Use arrow keys to move between shots,
-              Escape to close.
+              {m.bookmark.screenshotsIntro}
             </p>
-            <ScreenshotGallery items={BOOKMARK_SCREENSHOTS} />
+            <ScreenshotGallery items={screenshots} />
           </div>
         </section>
       )}
@@ -204,16 +196,16 @@ export default function BookmarkToolkitPage() {
       >
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
           <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-            / Features
+            {m.bookmark.featuresEyebrow}
           </p>
           <h2
             id="features-heading"
             className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
           >
-            Everything you need to trust your library again
+            {m.bookmark.featuresTitle}
           </h2>
           <ul className="mt-12 grid gap-px border border-t-border bg-t-border sm:grid-cols-2 lg:grid-cols-3">
-            {BOOKMARK_FEATURES.map((feature) => (
+            {m.bookmark.features.map((feature) => (
               <li key={feature.title} className="bg-t-card p-6">
                 <h3 className="text-lg font-semibold tracking-tight">{feature.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-t-text-secondary">
@@ -228,16 +220,16 @@ export default function BookmarkToolkitPage() {
       <section className="border-b border-t-border" aria-labelledby="how-heading">
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
           <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-            / Workflow
+            {m.bookmark.howEyebrow}
           </p>
           <h2
             id="how-heading"
             className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
           >
-            How it works
+            {m.bookmark.howTitle}
           </h2>
           <ol className="mt-10 max-w-2xl space-y-6">
-            {BOOKMARK_STEPS.map((step, index) => (
+            {m.bookmark.steps.map((step, index) => (
               <li key={step} className="flex gap-4 text-t-text-secondary">
                 <span className="font-plex-mono text-sm text-t-accent-alt">
                   {String(index + 1).padStart(2, '0')}
@@ -264,30 +256,29 @@ export default function BookmarkToolkitPage() {
         />
         <div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
           <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-            / Privacy
+            {m.bookmark.privacyEyebrow}
           </p>
           <h2
             id="privacy-heading"
             className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
           >
-            Privacy by design
+            {m.bookmark.privacyTitle}
           </h2>
           <p className="mt-6 max-w-2xl text-t-text-secondary">
-            {BOOKMARK_TOOLKIT.name} has <strong className="text-t-text">no backend</strong>, no
-            analytics server, and no account system. Bookmark URLs are checked from your browser
-            using standard network requests. Scan results live in local extension storage on your
-            device.
+            {BOOKMARK_TOOLKIT.name} {m.bookmark.privacyLead}{' '}
+            <strong className="text-t-text">{m.bookmark.privacyStrong}</strong>
+            {m.bookmark.privacyRest}
           </p>
           <ul className="mt-6 max-w-2xl space-y-3 text-t-text-secondary">
-            <li>Data never leaves your machine except when you explicitly open or check a URL.</li>
-            <li>HTML exports are generated locally — safe to save offline.</li>
-            <li>Optional Wayback checks call the Internet Archive only when you ask.</li>
+            {m.bookmark.privacyBullets.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
           </ul>
           <Link
             to={BOOKMARK_TOOLKIT.privacyPath}
             className="focus-ring mt-8 inline-flex items-center justify-between gap-4 border border-white bg-white px-4 py-4 text-sm font-medium text-carbon-gray-100 transition-colors duration-200 hover:bg-t-accent-alt hover:text-white"
           >
-            Read the full Privacy Policy
+            {m.bookmark.privacyCta}
             <ArrowIcon />
           </Link>
         </div>
@@ -301,17 +292,16 @@ export default function BookmarkToolkitPage() {
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
           <div className="border border-t-border bg-t-card p-8 text-center md:p-12">
             <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-              / Install
+              {m.bookmark.installEyebrow}
             </p>
             <h2
               id="install-heading"
               className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
             >
-              Ready to clean your bookmarks?
+              {m.bookmark.installTitle}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-t-text-secondary">
-              Available for Chromium browsers and Firefox. Grab it from the store, or follow the
-              GitHub repo during development.
+              {m.bookmark.installBlurb}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               {BOOKMARK_TOOLKIT.firefoxUrl ? (
@@ -320,7 +310,7 @@ export default function BookmarkToolkitPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="focus-ring"
-                  aria-label="Get the Add-on on Firefox"
+                  aria-label={m.a11y.firefoxBadge}
                 >
                   <span className="firefox-store-badge" />
                 </a>
@@ -334,7 +324,7 @@ export default function BookmarkToolkitPage() {
                 >
                   <img
                     src="/chrome-webstore.png"
-                    alt="Available in the Chrome Web Store"
+                    alt={m.a11y.chromeBadge}
                     width={172}
                     height={38}
                     className="h-[38px] w-auto object-contain"
@@ -343,11 +333,11 @@ export default function BookmarkToolkitPage() {
               ) : (
                 <span
                   className="inline-flex opacity-55"
-                  title="Chrome Web Store listing coming soon"
+                  title={m.a11y.chromeSoon}
                 >
                   <img
                     src="/chrome-webstore.png"
-                    alt="Chrome Web Store coming soon"
+                    alt={m.a11y.chromeSoon}
                     width={172}
                     height={38}
                     className="h-[38px] w-auto object-contain"
@@ -362,17 +352,17 @@ export default function BookmarkToolkitPage() {
                 rel="noopener noreferrer"
                 className="focus-ring inline-flex bg-t-accent px-4 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-t-accent-hover"
               >
-                View repository
+                {m.bookmark.viewRepo}
               </a>
               <Link
                 to={BOOKMARK_TOOLKIT.privacyPath}
                 className="focus-ring inline-flex border border-t-border bg-t-bg px-4 py-3 text-sm font-medium transition-colors duration-200 hover:bg-t-hover"
               >
-                Privacy Policy
+                {m.bookmark.privacyPolicy}
               </Link>
             </div>
             <p className="mt-6 font-plex-mono text-xs uppercase tracking-[0.15em] text-t-muted">
-              Version {BOOKMARK_TOOLKIT.version} · Local-first, open permissions
+              {m.bookmark.versionPrefix} {BOOKMARK_TOOLKIT.version} · {m.bookmark.versionLine}
             </p>
           </div>
         </div>

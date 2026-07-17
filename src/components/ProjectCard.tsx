@@ -1,3 +1,4 @@
+import { useLocale } from '../context/LocaleContext'
 import type { Project } from '../data/content'
 
 interface ProjectCardProps {
@@ -25,6 +26,8 @@ function ArrowUpRightIcon({ className = '' }: { className?: string }) {
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
+  const { m } = useLocale()
+
   return (
     <li>
       <a
@@ -56,7 +59,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </p>
         </div>
         <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-t-accent transition-colors duration-200 group-hover:text-t-accent-alt">
-          View project →
+          {m.projects.viewProject}
         </span>
       </a>
     </li>

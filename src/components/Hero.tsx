@@ -1,11 +1,8 @@
-const STATS = [
-  { label: 'Based', value: 'Istanbul, TR' },
-  { label: 'Focus', value: 'Web · UI' },
-  { label: 'Stack', value: 'React · TS' },
-  { label: 'Status', value: 'Available' },
-] as const
+import { useLocale } from '../context/LocaleContext'
 
 export default function Hero() {
+  const { m } = useLocale()
+
   return (
     <section
       id="home"
@@ -23,7 +20,7 @@ export default function Hero() {
 
       <div className="relative mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-32">
         <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-          / Portfolio — Sinemarka
+          {m.hero.eyebrow}
         </p>
 
         <h1
@@ -34,20 +31,17 @@ export default function Hero() {
         </h1>
 
         <p className="mt-6 max-w-xl text-2xl font-light text-t-text-secondary md:text-3xl">
-          Web Developer · Sinemarka
+          {m.hero.role}
         </p>
 
-        <p className="mt-6 max-w-xl text-base text-t-muted md:text-lg">
-          Crafting modern web experiences with precision and passion — structured
-          interfaces, accessible defaults, and considered typography.
-        </p>
+        <p className="mt-6 max-w-xl text-base text-t-muted md:text-lg">{m.hero.blurb}</p>
 
         <div className="mt-10 flex max-w-3xl flex-nowrap gap-px sm:flex-wrap">
           <a
             href="#projects"
             className="focus-ring group inline-flex min-w-0 flex-1 items-center justify-between gap-4 bg-t-accent px-4 py-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-t-accent-hover sm:min-w-48 sm:flex-none md:min-w-64"
           >
-            View Projects
+            {m.hero.viewProjects}
             <svg
               width="20"
               height="20"
@@ -69,7 +63,7 @@ export default function Hero() {
             href="#contact"
             className="focus-ring group inline-flex min-w-0 flex-1 items-center justify-between gap-4 border border-white bg-white px-4 py-4 text-sm font-medium text-carbon-gray-100 transition-colors duration-200 hover:bg-t-accent-alt hover:text-white sm:min-w-48 sm:flex-none md:min-w-64"
           >
-            Get in touch
+            {m.hero.getInTouch}
             <svg
               width="20"
               height="20"
@@ -89,7 +83,7 @@ export default function Hero() {
         </div>
 
         <dl className="mt-16 grid max-w-3xl grid-cols-2 gap-px border border-t-border bg-t-border md:grid-cols-4">
-          {STATS.map((stat) => (
+          {m.hero.stats.map((stat) => (
             <div key={stat.label} className="bg-t-bg p-4">
               <dt className="font-plex-mono text-[11px] uppercase tracking-[0.15em] text-t-muted">
                 {stat.label}

@@ -1,9 +1,8 @@
 import ScreenshotGallery from '../components/ScreenshotGallery'
+import { useLocale } from '../context/LocaleContext'
 import {
-  DEPREM_FEATURES,
   DEPREM_SCREENSHOTS,
   DEPREM_SOURCES,
-  DEPREM_STEPS,
   DEPREM_TAKIBI,
 } from '../data/depremTakibi'
 
@@ -27,6 +26,13 @@ function ArrowIcon() {
 }
 
 export default function DepremTakibiPage() {
+  const { m } = useLocale()
+  const screenshots = DEPREM_SCREENSHOTS.map((shot, i) => ({
+    src: shot.src,
+    alt: m.deprem.screenshots[i]?.alt ?? shot.alt,
+    caption: m.deprem.screenshots[i]?.caption ?? shot.caption,
+  }))
+
   return (
     <main id="main">
       <section
@@ -45,7 +51,7 @@ export default function DepremTakibiPage() {
         <div className="relative mx-auto max-w-7xl px-4 pt-12 md:px-8 md:pt-16">
           <img
             src={DEPREM_TAKIBI.banner}
-            alt={`${DEPREM_TAKIBI.name} — live seismic monitoring for Turkey`}
+            alt={m.deprem.bannerAlt}
             className="w-full border border-t-border object-cover"
             width={1280}
             height={640}
@@ -56,7 +62,7 @@ export default function DepremTakibiPage() {
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-16 md:px-8 md:py-20">
           <div>
             <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-              / Web app · PWA
+              {m.deprem.eyebrow}
             </p>
             <div className="mt-6 flex items-center gap-4">
               <img
@@ -68,7 +74,7 @@ export default function DepremTakibiPage() {
               />
               <div>
                 <p className="font-plex-mono text-[11px] uppercase tracking-[0.15em] text-t-accent-alt">
-                  Turkey · Live
+                  {m.deprem.region}
                 </p>
                 <h1
                   id="deprem-heading"
@@ -79,12 +85,11 @@ export default function DepremTakibiPage() {
               </div>
             </div>
             <p className="mt-6 max-w-xl text-2xl font-light text-t-text-secondary">
-              Real-time earthquake monitoring{' '}
-              <span className="text-t-accent">with map, filters, and SOS</span>
+              {m.deprem.headline}{' '}
+              <span className="text-t-accent">{m.deprem.headlineAccent}</span>
             </p>
             <p className="mt-6 max-w-xl text-base text-t-muted md:text-lg">
-              Aggregates Kandilli, AFAD, and USGS feeds, plots events on an interactive map,
-              and keeps emergency contacts one tap away — built as an installable PWA.
+              {m.deprem.blurb}
             </p>
 
             <div className="mt-10 flex max-w-3xl flex-nowrap gap-px sm:flex-wrap">
@@ -94,7 +99,7 @@ export default function DepremTakibiPage() {
                 rel="noopener noreferrer"
                 className="focus-ring group inline-flex min-w-0 flex-1 items-center justify-between gap-4 bg-t-accent px-4 py-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-t-accent-hover sm:min-w-48 sm:flex-none md:min-w-64"
               >
-                Open live app
+                {m.deprem.ctaLive}
                 <span className="transition-transform duration-200 group-hover:translate-x-1">
                   <ArrowIcon />
                 </span>
@@ -103,7 +108,7 @@ export default function DepremTakibiPage() {
                 href="#features"
                 className="focus-ring group inline-flex min-w-0 flex-1 items-center justify-between gap-4 border border-white bg-white px-4 py-4 text-sm font-medium text-carbon-gray-100 transition-colors duration-200 hover:bg-t-accent-alt hover:text-white sm:min-w-48 sm:flex-none md:min-w-64"
               >
-                See features
+                {m.deprem.ctaFeatures}
                 <span className="transition-transform duration-200 group-hover:translate-x-1">
                   <ArrowIcon />
                 </span>
@@ -111,21 +116,16 @@ export default function DepremTakibiPage() {
             </div>
 
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-plex-mono text-xs uppercase tracking-[0.15em] text-t-muted">
-              <li>Kandilli · AFAD · USGS</li>
-              <li>No account</li>
-              <li>Installable PWA</li>
-              <li>SOS · 112 / 122</li>
+              {m.deprem.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
             </ul>
           </div>
 
           <div className="border border-t-border bg-t-card p-6" aria-hidden="true">
-            <p className="font-semibold tracking-tight">Live monitoring</p>
+            <p className="font-semibold tracking-tight">{m.deprem.demoTitle}</p>
             <div className="mt-4 grid grid-cols-2 gap-px border border-t-border bg-t-border sm:grid-cols-3">
-              {[
-                { label: 'Poll', value: '60s' },
-                { label: 'Sources', value: '3' },
-                { label: 'Filters', value: '3+' },
-              ].map((stat) => (
+              {m.deprem.demoStats.map((stat) => (
                 <div key={stat.label} className="bg-t-bg p-3 text-center">
                   <strong className="block text-base text-t-text">{stat.value}</strong>
                   <span className="font-plex-mono text-[10px] uppercase tracking-[0.15em] text-t-muted">
@@ -135,11 +135,7 @@ export default function DepremTakibiPage() {
               ))}
             </div>
             <div className="mt-4 space-y-0 border-t border-t-border">
-              {[
-                { mag: '5.2', label: 'Aegean Sea' },
-                { mag: '3.8', label: 'Marmara' },
-                { mag: '4.1', label: 'Eastern Anatolia' },
-              ].map((row) => (
+              {m.deprem.demoRows.map((row) => (
                 <div
                   key={row.label}
                   className="flex items-center gap-3 border-b border-t-border py-3 text-sm last:border-b-0"
@@ -150,18 +146,20 @@ export default function DepremTakibiPage() {
               ))}
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <span className="bg-t-hover px-3 py-1 font-plex-mono text-[11px] uppercase tracking-[0.15em] text-t-accent">
-                Map view
-              </span>
-              <span className="bg-t-hover px-3 py-1 font-plex-mono text-[11px] uppercase tracking-[0.15em] text-t-accent">
-                SOS
-              </span>
+              {m.deprem.demoChips.map((chip) => (
+                <span
+                  key={chip}
+                  className="bg-t-hover px-3 py-1 font-plex-mono text-[11px] uppercase tracking-[0.15em] text-t-accent"
+                >
+                  {chip}
+                </span>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {DEPREM_SCREENSHOTS.length > 0 && (
+      {screenshots.length > 0 && (
         <section
           id="screenshots"
           className="border-b border-t-border"
@@ -169,19 +167,18 @@ export default function DepremTakibiPage() {
         >
           <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
             <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-              / Screenshots
+              {m.deprem.screenshotsEyebrow}
             </p>
             <h2
               id="screenshots-heading"
               className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
             >
-              Inside the app
+              {m.deprem.screenshotsTitle}
             </h2>
             <p className="mt-4 max-w-xl text-t-text-secondary">
-              Click any image to open a lightbox. Use arrow keys to move between shots,
-              Escape to close.
+              {m.deprem.screenshotsIntro}
             </p>
-            <ScreenshotGallery items={DEPREM_SCREENSHOTS} />
+            <ScreenshotGallery items={screenshots} />
           </div>
         </section>
       )}
@@ -193,16 +190,16 @@ export default function DepremTakibiPage() {
       >
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
           <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-            / Features
+            {m.deprem.featuresEyebrow}
           </p>
           <h2
             id="features-heading"
             className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
           >
-            Stay informed. Stay prepared.
+            {m.deprem.featuresTitle}
           </h2>
           <ul className="mt-12 grid gap-px border border-t-border bg-t-border sm:grid-cols-2 lg:grid-cols-3">
-            {DEPREM_FEATURES.map((feature) => (
+            {m.deprem.features.map((feature) => (
               <li key={feature.title} className="bg-t-card p-6">
                 <h3 className="text-lg font-semibold tracking-tight">{feature.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-t-text-secondary">
@@ -217,16 +214,16 @@ export default function DepremTakibiPage() {
       <section className="border-b border-t-border" aria-labelledby="how-heading">
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
           <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-            / Workflow
+            {m.deprem.howEyebrow}
           </p>
           <h2
             id="how-heading"
             className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
           >
-            How it works
+            {m.deprem.howTitle}
           </h2>
           <ol className="mt-10 max-w-2xl space-y-6">
-            {DEPREM_STEPS.map((step, index) => (
+            {m.deprem.steps.map((step, index) => (
               <li key={step} className="flex gap-4 text-t-text-secondary">
                 <span className="font-plex-mono text-sm text-t-accent-alt">
                   {String(index + 1).padStart(2, '0')}
@@ -245,19 +242,19 @@ export default function DepremTakibiPage() {
       >
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
           <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-            / Data
+            {m.deprem.sourcesEyebrow}
           </p>
           <h2
             id="sources-heading"
             className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
           >
-            Data sources
+            {m.deprem.sourcesTitle}
           </h2>
           <p className="mt-4 max-w-xl text-t-text-secondary">
-            Built with React 19, TypeScript, Vite, Leaflet, and Tailwind — hosted on Netlify.
+            {m.deprem.sourcesIntro}
           </p>
           <ul className="mt-10 grid gap-px border border-t-border bg-t-border sm:grid-cols-2">
-            {DEPREM_SOURCES.map((source) => (
+            {DEPREM_SOURCES.map((source, i) => (
               <li key={source.name} className="bg-t-card p-6">
                 <a
                   href={source.href}
@@ -268,7 +265,7 @@ export default function DepremTakibiPage() {
                   {source.name}
                 </a>
                 <p className="mt-2 font-plex-mono text-xs uppercase tracking-[0.15em] text-t-muted">
-                  {source.note}
+                  {m.deprem.sourceNotes[i] ?? source.note}
                 </p>
               </li>
             ))}
@@ -291,18 +288,18 @@ export default function DepremTakibiPage() {
         />
         <div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
           <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-            / Disclaimer
+            {m.deprem.disclaimerEyebrow}
           </p>
           <h2
             id="disclaimer-heading"
             className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
           >
-            Informational use only
+            {m.deprem.disclaimerTitle}
           </h2>
           <p className="mt-6 max-w-2xl text-t-text-secondary">
-            {DEPREM_TAKIBI.name} aggregates public seismic feeds for awareness. In emergencies,
-            follow official channels — <strong className="text-t-text">AFAD</strong> and{' '}
-            <strong className="text-t-text">112</strong> — not this app alone.
+            {DEPREM_TAKIBI.name} {m.deprem.disclaimerBefore}{' '}
+            <strong className="text-t-text">AFAD</strong> {m.deprem.disclaimerAnd}{' '}
+            <strong className="text-t-text">112</strong> {m.deprem.disclaimerAfter}
           </p>
         </div>
       </section>
@@ -315,16 +312,16 @@ export default function DepremTakibiPage() {
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
           <div className="border border-t-border bg-t-card p-8 text-center md:p-12">
             <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-              / Open
+              {m.deprem.openEyebrow}
             </p>
             <h2
               id="open-heading"
               className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
             >
-              Ready to monitor?
+              {m.deprem.openTitle}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-t-text-secondary">
-              Launch the live PWA at deprem.sinemarka.com, or explore the source on GitHub.
+              {m.deprem.openBlurb}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-px">
               <a
@@ -333,7 +330,7 @@ export default function DepremTakibiPage() {
                 rel="noopener noreferrer"
                 className="focus-ring inline-flex bg-t-accent px-4 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-t-accent-hover"
               >
-                Open live app
+                {m.deprem.openLive}
               </a>
               <a
                 href={DEPREM_TAKIBI.github}
@@ -341,11 +338,11 @@ export default function DepremTakibiPage() {
                 rel="noopener noreferrer"
                 className="focus-ring inline-flex border border-t-border bg-t-bg px-4 py-3 text-sm font-medium transition-colors duration-200 hover:bg-t-hover"
               >
-                View repository
+                {m.deprem.viewRepo}
               </a>
             </div>
             <p className="mt-6 font-plex-mono text-xs uppercase tracking-[0.15em] text-t-muted">
-              Support ·{' '}
+              {m.deprem.support} ·{' '}
               <a
                 href={`mailto:${DEPREM_TAKIBI.supportEmail}`}
                 className="text-t-accent transition-colors duration-200 hover:text-t-accent-alt"

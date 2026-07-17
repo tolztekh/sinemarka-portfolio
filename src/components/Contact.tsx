@@ -1,4 +1,5 @@
 import { CONTACT } from '../data/content'
+import { useLocale } from '../context/LocaleContext'
 import ContactForm from './ContactForm'
 
 function ArrowUpRightIcon() {
@@ -21,6 +22,8 @@ function ArrowUpRightIcon() {
 }
 
 export default function Contact() {
+  const { m } = useLocale()
+
   return (
     <section
       id="contact"
@@ -39,18 +42,15 @@ export default function Contact() {
         <div className="grid gap-12 md:grid-cols-[1fr_2fr] md:gap-16">
           <div>
             <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-              / 03 — Contact
+              {m.contact.eyebrow}
             </p>
             <h2
               id="contact-heading"
               className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
             >
-              Get in Touch
+              {m.contact.title}
             </h2>
-            <p className="mt-6 max-w-xs text-t-text-secondary">
-              Working on something interesting, or just want to say hello? Send a
-              message or reach out directly.
-            </p>
+            <p className="mt-6 max-w-xs text-t-text-secondary">{m.contact.intro}</p>
 
             <div className="mt-8 grid gap-px border border-t-border bg-t-border">
               <a
@@ -92,14 +92,14 @@ export default function Contact() {
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
-                <span className="text-sm font-medium">{CONTACT.location}</span>
+                <span className="text-sm font-medium">{m.contact.location}</span>
               </div>
 
               <a
                 href={CONTACT.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub profile"
+                aria-label={m.a11y.githubProfile}
                 className="focus-ring group flex items-center justify-between gap-4 bg-t-surface p-4 transition-colors duration-200 hover:bg-t-hover"
               >
                 <span className="flex items-center gap-2 text-sm font-medium">
@@ -125,7 +125,7 @@ export default function Contact() {
                 href={CONTACT.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Twitter profile"
+                aria-label={m.a11y.twitterProfile}
                 className="focus-ring group flex items-center justify-between gap-4 bg-t-surface p-4 transition-colors duration-200 hover:bg-t-hover"
               >
                 <span className="flex items-center gap-2 text-sm font-medium">

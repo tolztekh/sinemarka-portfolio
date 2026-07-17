@@ -1,24 +1,26 @@
+import { useLocale } from '../context/LocaleContext'
 import { useTheme } from '../context/ThemeContext'
 
 interface ThemeToggleProps {
   className?: string
 }
 
-const LABELS = {
-  light: 'Switch to dark mode',
-  dark: 'Switch to rose mode',
-  rose: 'Switch to light mode',
-} as const
-
 export default function ThemeToggle({ className = '' }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme()
+  const { m } = useLocale()
+
+  const labels = {
+    light: m.a11y.switchToDark,
+    dark: m.a11y.switchToRose,
+    rose: m.a11y.switchToLight,
+  } as const
 
   return (
     <button
       type="button"
       onClick={toggleTheme}
       className={`focus-ring inline-flex h-10 w-10 items-center justify-center text-t-text transition-colors duration-200 hover:bg-t-hover ${className}`}
-      aria-label={LABELS[theme]}
+      aria-label={labels[theme]}
     >
       <svg
         width="20"

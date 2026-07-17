@@ -22,7 +22,7 @@
 
 **Sinemarka Dev** is the public developer home of **Bilal Gümüş** — a sharp, Carbon-inspired portfolio that showcases projects, shipping tools, and product pages for real products people can install or open today.
 
-Built for clarity first: strong typography, purposeful motion, and three living themes (Rosé default, light, dark).
+Built for clarity first: strong typography, purposeful motion, three living themes (Rosé default, light, dark), and full **English / Türkçe** support.
 
 > Crafted under the **Sinemarka** brand · Istanbul
 
@@ -35,8 +35,9 @@ Built for clarity first: strong typography, purposeful motion, and three living 
 | **Portfolio** | Hero, about, projects grid, contact form |
 | **Tools hub** | Extensions, plugins, and web apps with product deep-links |
 | **Product pages** | Dedicated routes for Bookmark Toolkit & Deprem Takibi |
+| **i18n** | English + Turkish — browser/OS Turkish defaults to TR; manual choice persists |
 | **Themes** | Rosé / light / dark with `localStorage` persistence |
-| **Polish** | Breadcrumbs, active nav, scroll restore, screenshot galleries |
+| **Polish** | Breadcrumbs, active nav, scroll restore, screenshot galleries, theme-aware scrollbars & `theme-color` |
 
 ---
 
@@ -62,6 +63,13 @@ React 19 + TypeScript · Vite 6 · Tailwind CSS 3 · React Router · Netlify
 - IBM Plex Sans & IBM Plex Mono
 - Carbon-inspired 8px grid, borders, and focus rings
 - Theme tokens via CSS variables (`--t-*`)
+- Theme-aware accent cursors, scrollbars, and mobile `theme-color`
+
+**Languages**
+
+- Toggle in the header (EN ↔ TR)
+- First visit follows browser/OS language (`tr*` → Turkish, otherwise English)
+- Explicit toggle is saved in `localStorage` (`sinemarka-locale`)
 
 ---
 
@@ -99,12 +107,13 @@ VITE_WEB3FORMS_ACCESS_KEY=your_access_key
 
 ```text
 src/
-├── components/     # Header, Tools, galleries, layout shell
-├── context/        # Theme provider
+├── components/     # Header, Tools, galleries, language toggle, layout
+├── context/        # Theme + Locale providers
 ├── data/           # Projects, tools, product page content
+├── i18n/           # EN / TR message dictionaries
 ├── pages/          # Home + tool product routes
 ├── App.tsx         # Router
-└── index.css       # Tokens, themes, base styles
+└── index.css       # Tokens, themes, cursors, scrollbars
 public/
 └── tools/          # Banners & screenshots per product
 ```

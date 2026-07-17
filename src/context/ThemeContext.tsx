@@ -20,6 +20,12 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
 const STORAGE_KEY = 'sinemarka-theme'
 const THEMES: Theme[] = ['rose', 'light', 'dark']
 
+const THEME_COLORS: Record<Theme, string> = {
+  light: '#f4f4f4',
+  dark: '#161616',
+  rose: '#303952',
+}
+
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'rose'
   const stored = localStorage.getItem(STORAGE_KEY) as Theme | null
@@ -27,11 +33,31 @@ function getInitialTheme(): Theme {
   return 'rose'
 }
 
+function applyThemeColor(theme: Theme) {
+  const color = THEME_COLORS[theme]
+  let meta = document.querySelector('meta[name="theme-color"]')
+  if (!meta) {
+    meta = document.createElement('meta')
+    meta.setAttribute('name', 'theme-color')
+    document.head.appendChild(meta)
+  }
+  meta.setAttribute('content', color)
+
+  let apple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')
+  if (!apple) {
+    apple = document.createElement('meta')
+    apple.setAttribute('name', 'apple-mobile-web-app-status-bar-style')
+    document.head.appendChild(apple)
+  }
+  apple.setAttribute('content', theme === 'light' ? 'default' : 'black-translucent')
+}
+
 function applyTheme(theme: Theme) {
   const root = document.documentElement
   root.classList.remove('dark', 'rose')
   if (theme === 'dark') root.classList.add('dark')
   if (theme === 'rose') root.classList.add('rose')
+  applyThemeColor(theme)
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

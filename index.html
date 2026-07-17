@@ -9,6 +9,8 @@
       name="description"
       content="Portfolio of Bilal Gümüş — a web developer based in Istanbul crafting modern, accessible web experiences under the Sinemarka brand."
     />
+    <meta name="theme-color" content="#303952" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="author" content="Bilal Gümüş" />
     <meta property="og:title" content="Sinemarka — Bilal Gümüş, Web Developer" />
     <meta
@@ -25,11 +27,36 @@
     />
     <script>
       ;(function () {
-        var key = 'sinemarka-theme'
-        var stored = localStorage.getItem(key)
-        var theme = stored || 'rose'
+        var themeKey = 'sinemarka-theme'
+        var theme = localStorage.getItem(themeKey) || 'rose'
+        var colors = { light: '#f4f4f4', dark: '#161616', rose: '#303952' }
         if (theme === 'dark') document.documentElement.classList.add('dark')
         if (theme === 'rose') document.documentElement.classList.add('rose')
+
+        var themeColor = document.querySelector('meta[name="theme-color"]')
+        if (themeColor) themeColor.setAttribute('content', colors[theme] || colors.rose)
+
+        var apple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')
+        if (apple) {
+          apple.setAttribute(
+            'content',
+            theme === 'light' ? 'default' : 'black-translucent',
+          )
+        }
+
+        var stored = localStorage.getItem('sinemarka-locale')
+        var locale = stored === 'tr' || stored === 'en' ? stored : null
+        if (!locale) {
+          var langs = [navigator.language].concat(navigator.languages || [])
+          locale = 'en'
+          for (var i = 0; i < langs.length; i++) {
+            if (langs[i] && String(langs[i]).toLowerCase().indexOf('tr') === 0) {
+              locale = 'tr'
+              break
+            }
+          }
+        }
+        document.documentElement.lang = locale
       })()
     </script>
   </head>

@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react'
+import { useLocale } from '../context/LocaleContext'
 
 export interface ScreenshotItem {
   src: string
@@ -15,6 +16,7 @@ export default function ScreenshotGallery({
   items,
   headingId = 'screenshots-heading',
 }: ScreenshotGalleryProps) {
+  const { m } = useLocale()
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const labelId = useId()
   const active = activeIndex === null ? null : items[activeIndex]
@@ -63,7 +65,7 @@ export default function ScreenshotGallery({
               type="button"
               onClick={() => setActiveIndex(index)}
               className="focus-ring group flex h-full w-full flex-col bg-t-card text-left transition-colors duration-200 hover:bg-t-hover"
-              aria-label={`Open screenshot: ${item.alt}`}
+              aria-label={`${m.a11y.openScreenshot}: ${item.alt}`}
             >
               <div className="aspect-[16/10] overflow-hidden border-b border-t-border bg-t-bg">
                 <img
@@ -97,7 +99,7 @@ export default function ScreenshotGallery({
           <button
             type="button"
             className="focus-ring absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center bg-white text-carbon-gray-100 transition-colors duration-200 hover:bg-t-accent-alt hover:text-white"
-            aria-label="Close screenshot"
+            aria-label={m.a11y.closeLightbox}
             onClick={() => setActiveIndex(null)}
           >
             <svg
@@ -121,7 +123,7 @@ export default function ScreenshotGallery({
               <button
                 type="button"
                 className="focus-ring absolute left-4 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center bg-white text-carbon-gray-100 transition-colors duration-200 hover:bg-t-accent-alt hover:text-white"
-                aria-label="Previous screenshot"
+                aria-label={m.a11y.previousScreenshot}
                 onClick={(event) => {
                   event.stopPropagation()
                   setActiveIndex((index) =>
@@ -146,7 +148,7 @@ export default function ScreenshotGallery({
               <button
                 type="button"
                 className="focus-ring absolute right-4 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center bg-white text-carbon-gray-100 transition-colors duration-200 hover:bg-t-accent-alt hover:text-white md:right-16"
-                aria-label="Next screenshot"
+                aria-label={m.a11y.nextScreenshot}
                 onClick={(event) => {
                   event.stopPropagation()
                   setActiveIndex((index) =>
@@ -193,7 +195,7 @@ export default function ScreenshotGallery({
       )}
 
       <p className="sr-only" id={headingId}>
-        Extension screenshots
+        {m.bookmark.screenshotsTitle}
       </p>
     </>
   )

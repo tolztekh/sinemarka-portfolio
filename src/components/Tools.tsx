@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useLocale } from '../context/LocaleContext'
 import { TOOLS, type ToolItem } from '../data/content'
 
 function ArrowUpRightIcon({ className = '' }: { className?: string }) {
@@ -22,17 +23,14 @@ function ArrowUpRightIcon({ className = '' }: { className?: string }) {
 }
 
 function FirefoxBadge({ href }: { href?: string }) {
+  const { m } = useLocale()
   const badge = (
-    <span
-      className="firefox-store-badge"
-      role="img"
-      aria-label="Get the Add-on on Firefox"
-    />
+    <span className="firefox-store-badge" role="img" aria-label={m.a11y.firefoxBadge} />
   )
 
   if (!href) {
     return (
-      <span className="inline-flex opacity-55" title="Firefox listing coming soon">
+      <span className="inline-flex opacity-55" title={m.a11y.firefoxSoon}>
         {badge}
       </span>
     )
@@ -44,7 +42,7 @@ function FirefoxBadge({ href }: { href?: string }) {
       target="_blank"
       rel="noopener noreferrer"
       className="focus-ring inline-flex transition-opacity duration-200 hover:opacity-90"
-      aria-label="Get the Add-on on Firefox"
+      aria-label={m.a11y.firefoxBadge}
       onClick={(event) => event.stopPropagation()}
     >
       {badge}
@@ -53,10 +51,11 @@ function FirefoxBadge({ href }: { href?: string }) {
 }
 
 function ChromeBadge({ href }: { href?: string }) {
+  const { m } = useLocale()
   const badge = (
     <img
       src="/chrome-webstore.png"
-      alt="Available in the Chrome Web Store"
+      alt={m.a11y.chromeBadge}
       width="172"
       height="38"
       className="h-[38px] w-auto object-contain"
@@ -66,7 +65,7 @@ function ChromeBadge({ href }: { href?: string }) {
 
   if (!href) {
     return (
-      <span className="inline-flex opacity-55" title="Chrome Web Store listing coming soon">
+      <span className="inline-flex opacity-55" title={m.a11y.chromeSoon}>
         {badge}
       </span>
     )
@@ -78,7 +77,7 @@ function ChromeBadge({ href }: { href?: string }) {
       target="_blank"
       rel="noopener noreferrer"
       className="focus-ring inline-flex transition-opacity duration-200 hover:opacity-90"
-      aria-label="Available in the Chrome Web Store"
+      aria-label={m.a11y.chromeBadge}
       onClick={(event) => event.stopPropagation()}
     >
       {badge}
@@ -86,7 +85,17 @@ function ChromeBadge({ href }: { href?: string }) {
   )
 }
 
-function ToolCard({ tool }: { tool: ToolItem }) {
+function ToolCard({
+  tool,
+  tag,
+  description,
+  cta,
+}: {
+  tool: ToolItem
+  tag: string
+  description: string
+  cta: string
+}) {
   const isExtension = tool.kind === 'extension'
   const cardClassName =
     'focus-ring relative z-10 flex flex-1 flex-col justify-between gap-8 p-6'
@@ -95,7 +104,7 @@ function ToolCard({ tool }: { tool: ToolItem }) {
       <div>
         <div className="flex items-center justify-between">
           <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-t-accent-alt">
-            {tool.id} · {tool.tag}
+            {tool.id} · {tag}
           </span>
           <ArrowUpRightIcon className="text-t-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-t-accent" />
         </div>
@@ -108,16 +117,12 @@ function ToolCard({ tool }: { tool: ToolItem }) {
             className="h-12 w-12 rounded-lg border border-t-border bg-white/10 object-contain p-1"
             loading="lazy"
           />
-          <h3 className="text-xl font-semibold tracking-tight text-t-text">
-            {tool.title}
-          </h3>
+          <h3 className="text-xl font-semibold tracking-tight text-t-text">{tool.title}</h3>
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-t-text-secondary">
-          {tool.description}
-        </p>
+        <p className="mt-4 text-sm leading-relaxed text-t-text-secondary">{description}</p>
       </div>
       <span className="font-plex-mono text-xs uppercase tracking-[0.15em] text-t-accent transition-colors duration-200 group-hover:text-t-accent-alt">
-        {tool.productUrl ? 'View product page →' : 'View repository →'}
+        {cta}
       </span>
     </>
   )
@@ -166,6 +171,8 @@ function ToolCard({ tool }: { tool: ToolItem }) {
 }
 
 export default function Tools() {
+  const { m } = useLocale()
+
   return (
     <section
       id="tools"
@@ -176,25 +183,31 @@ export default function Tools() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-plex-mono text-xs uppercase tracking-[0.2em] text-t-muted">
-              / 03 — Tools
+              {m.tools.eyebrow}
             </p>
             <h2
               id="tools-heading"
               className="mt-4 text-3xl font-semibold tracking-tight text-t-text md:text-4xl"
             >
-              Tools & Extensions
+              {m.tools.title}
             </h2>
           </div>
-          <p className="max-w-sm text-sm text-t-muted">
-            Small focused utilities and browser extensions built to solve specific
-            everyday problems cleanly.
-          </p>
+          <p className="max-w-sm text-sm text-t-muted">{m.tools.intro}</p>
         </div>
 
         <ul className="mt-12 grid gap-px border border-t-border bg-t-border lg:grid-cols-2">
-          {TOOLS.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
+          {TOOLS.map((tool) => {
+            const copy = m.tools.items[tool.id as keyof typeof m.tools.items]
+            return (
+              <ToolCard
+                key={tool.id}
+                tool={tool}
+                tag={copy.tag}
+                description={copy.description}
+                cta={tool.productUrl ? m.tools.viewProduct : m.tools.viewRepo}
+              />
+            )
+          })}
         </ul>
       </div>
     </section>

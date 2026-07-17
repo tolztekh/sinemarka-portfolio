@@ -17,6 +17,10 @@
     --t-hover: #e0e0e0;
     --t-grid: #e0e0e0;
     --t-ring-offset: #f4f4f4;
+    --t-scrollbar-track: #f4f4f4;
+    --t-scrollbar-thumb: #c6c6c6;
+    --t-theme-color: #f4f4f4;
+    color-scheme: light;
   }
 
   html.dark {
@@ -33,6 +37,10 @@
     --t-hover: #393939;
     --t-grid: #393939;
     --t-ring-offset: #161616;
+    --t-scrollbar-track: #161616;
+    --t-scrollbar-thumb: #525252;
+    --t-theme-color: #161616;
+    color-scheme: dark;
   }
 
   html.rose {
@@ -49,15 +57,116 @@
     --t-hover: rgba(233, 32, 99, 0.1);
     --t-grid: rgba(255, 255, 255, 0.1);
     --t-ring-offset: rgb(48, 57, 82);
+    --t-scrollbar-track: rgb(48, 57, 82);
+    --t-scrollbar-thumb: rgba(233, 32, 99, 0.45);
+    --t-theme-color: #303952;
+    color-scheme: dark;
   }
 
   html {
     scroll-behavior: smooth;
   }
 
+  /* Theme-aware solid cursors (accent-colored arrow / pointer) */
+  html,
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%230f62fe' stroke='%23ffffff' stroke-width='1.25' stroke-linejoin='round' d='M4.5 3.2 19.2 12.1 12.1 14 9.4 21.2z'/%3E%3C/svg%3E")
+        4 3,
+      auto;
+  }
+
+  html.dark,
+  html.dark body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%234589ff' stroke='%23161616' stroke-width='1.25' stroke-linejoin='round' d='M4.5 3.2 19.2 12.1 12.1 14 9.4 21.2z'/%3E%3C/svg%3E")
+        4 3,
+      auto;
+  }
+
+  html.rose,
+  html.rose body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23e92063' stroke='%23ffffff' stroke-width='1.25' stroke-linejoin='round' d='M4.5 3.2 19.2 12.1 12.1 14 9.4 21.2z'/%3E%3C/svg%3E")
+        4 3,
+      auto;
+  }
+
+  a,
+  button,
+  [role='button'],
+  label[for],
+  select,
+  summary,
+  input[type='submit'],
+  input[type='button'],
+  .cursor-pointer {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%230f62fe' stroke='%23ffffff' stroke-width='1.25' stroke-linejoin='round' d='M4.5 3.2 19.2 12.1 12.1 14 9.4 21.2z'/%3E%3Ccircle cx='18.5' cy='18.5' r='3.2' fill='%230f62fe' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E")
+        4 3,
+      pointer;
+  }
+
+  html.dark a,
+  html.dark button,
+  html.dark [role='button'],
+  html.dark label[for],
+  html.dark select,
+  html.dark summary,
+  html.dark input[type='submit'],
+  html.dark input[type='button'],
+  html.dark .cursor-pointer {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%234589ff' stroke='%23161616' stroke-width='1.25' stroke-linejoin='round' d='M4.5 3.2 19.2 12.1 12.1 14 9.4 21.2z'/%3E%3Ccircle cx='18.5' cy='18.5' r='3.2' fill='%234589ff' stroke='%23161616' stroke-width='1'/%3E%3C/svg%3E")
+        4 3,
+      pointer;
+  }
+
+  html.rose a,
+  html.rose button,
+  html.rose [role='button'],
+  html.rose label[for],
+  html.rose select,
+  html.rose summary,
+  html.rose input[type='submit'],
+  html.rose input[type='button'],
+  html.rose .cursor-pointer {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23e92063' stroke='%23ffffff' stroke-width='1.25' stroke-linejoin='round' d='M4.5 3.2 19.2 12.1 12.1 14 9.4 21.2z'/%3E%3Ccircle cx='18.5' cy='18.5' r='3.2' fill='%23e92063' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E")
+        4 3,
+      pointer;
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+
   body {
     background-color: var(--t-bg);
     @apply font-plex-sans antialiased text-t-text transition-colors duration-200;
+  }
+
+  /* Theme-aware scrollbars (Firefox + WebKit) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--t-scrollbar-thumb) var(--t-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--t-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--t-scrollbar-thumb);
+    border: 2px solid var(--t-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--t-accent);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: var(--t-scrollbar-track);
   }
 }
 

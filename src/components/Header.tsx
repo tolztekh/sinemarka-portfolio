@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { useLocale } from '../context/LocaleContext'
 import { NAV_LINKS } from '../data/content'
+import LanguageToggle from './LanguageToggle'
 import ThemeToggle from './ThemeToggle'
 
 function navHref(href: string, pathname: string) {
@@ -83,6 +85,15 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname, hash } = useLocation()
   const activeHref = useActiveNav(pathname, hash)
+  const { m } = useLocale()
+
+  const navLabels: Record<(typeof NAV_LINKS)[number]['href'], string> = {
+    '#home': m.nav.home,
+    '#about': m.nav.about,
+    '#projects': m.nav.projects,
+    '#tools': m.nav.tools,
+    '#contact': m.nav.contact,
+  }
 
   useEffect(() => {
     if (!menuOpen) return
@@ -118,7 +129,7 @@ export default function Header() {
           Sinemarka
         </Link>
 
-        <nav className="hidden items-center md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center md:flex" aria-label={m.a11y.primaryNav}>
           <ul className="flex items-center">
             {NAV_LINKS.map((link) => {
               const isActive = activeHref === link.href
@@ -129,23 +140,25 @@ export default function Header() {
                     className={navItemClass(isActive)}
                     aria-current={isActive ? 'page' : undefined}
                   >
-                    {link.label}
+                    {navLabels[link.href]}
                   </a>
                 </li>
               )
             })}
           </ul>
-          <div className="ml-2 border-l border-t-border pl-2">
+          <div className="ml-2 flex items-center gap-1 border-l border-t-border pl-2">
+            <LanguageToggle />
             <ThemeToggle />
           </div>
         </nav>
 
         <div className="flex items-center gap-1 md:hidden">
+          <LanguageToggle />
           <ThemeToggle />
           <button
             type="button"
             className="focus-ring inline-flex h-10 w-10 items-center justify-center text-t-text transition-colors duration-200 hover:bg-t-hover hover:text-t-accent"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? m.a11y.closeMenu : m.a11y.openMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             onClick={() => setMenuOpen((open) => !open)}
@@ -182,7 +195,7 @@ export default function Header() {
         <nav
           id="mobile-nav"
           className="border-t border-t-border bg-t-surface md:hidden"
-          aria-label="Mobile navigation"
+          aria-label={m.a11y.mobileNav}
         >
           <ul>
             {NAV_LINKS.map((link) => {
@@ -195,7 +208,7 @@ export default function Header() {
                     className={navItemClass(isActive, true)}
                     aria-current={isActive ? 'page' : undefined}
                   >
-                    {link.label}
+                    {navLabels[link.href]}
                   </a>
                 </li>
               )

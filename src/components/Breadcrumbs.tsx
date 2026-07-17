@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useLocale } from '../context/LocaleContext'
 import type { BreadcrumbItem } from '../data/breadcrumbs'
 
 function Chevron() {
@@ -10,13 +11,11 @@ function Chevron() {
 }
 
 export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+  const { m } = useLocale()
   if (items.length === 0) return null
 
   return (
-    <nav
-      aria-label="Breadcrumb"
-      className="border-b border-t-border bg-t-bg"
-    >
+    <nav aria-label={m.a11y.breadcrumb} className="border-b border-t-border bg-t-bg">
       <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3 font-plex-mono text-[11px] uppercase tracking-[0.15em] md:px-8">
         {items.map((item, index) => {
           const isLast = index === items.length - 1
